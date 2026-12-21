@@ -1,6 +1,10 @@
 # Longwave
 Real-time online adaptation of the Wavelength party game
 
+> **Fork FR sur Cloudflare** : https://longwave-fr.sihapanya-thomas.workers.dev
+> Firebase est remplacé par un Durable Object par salon (`worker/index.js`), supprimé après 7 jours d'inactivité.
+> Déployer : `npm ci --legacy-peer-deps && npm run deploy`.
+
 ## Purpose
 
 The game is an online adaptation of the social game Wavelength, which can be played via telephone or video conference. In times of remote work, home office work and social distancing in the wake of the Corona pandemic, this adaptation supports virtual teaming and shared enjoyment.

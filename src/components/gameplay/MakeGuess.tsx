@@ -4,7 +4,6 @@ import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
-import { RecordEvent } from "../../TrackEvent";
 import { ScoreCoopRound } from "../../state/ScoreRound";
 
 import { useTranslation } from "react-i18next";
@@ -82,13 +81,6 @@ export function MakeGuess() {
               teamname: TeamName(localPlayer.team, t),
             })}
             onClick={() => {
-              RecordEvent("guess_submitted", {
-                spectrum_card: spectrumCard.join("|"),
-                clue: gameState.clue,
-                target: gameState.spectrumTarget.toString(),
-                guess: gameState.guess.toString(),
-              });
-
               if (gameState.gameType === GameType.Teams) {
                 setGameState({
                   roundPhase: RoundPhase.CounterGuess,

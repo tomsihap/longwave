@@ -1,12 +1,19 @@
 import React from "react";
 import { useRef } from "react";
 import { CenteredColumn } from "../common/LayoutElements";
+import { Button } from "../common/Button";
 import { LongwaveAppTitle } from "../common/Title";
 import { useTranslation } from "react-i18next";
 
 export function InputName(props: { setName: (name: string) => void }) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
+  const submit = () => {
+    const name = inputRef.current?.value.trim();
+    if (name) {
+      props.setName(name);
+    }
+  };
   return (
     <CenteredColumn>
       <LongwaveAppTitle />
@@ -16,15 +23,13 @@ export function InputName(props: { setName: (name: string) => void }) {
         style={{ margin: 16 }}
         ref={inputRef}
         onKeyDown={(event) => {
-          if (!inputRef.current) {
-            return false;
+          if (event.key === "Enter") {
+            submit();
           }
-          if (event.key !== "Enter") {
-            return true;
-          }
-          props.setName(inputRef.current.value);
         }}
+        maxLength={40}
       />
+      <Button text="OK" onClick={submit} />
     </CenteredColumn>
   );
 }
