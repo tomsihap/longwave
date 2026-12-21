@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { CenteredRow } from "./LayoutElements";
 import { faCogs, faUserEdit } from "@fortawesome/free-solid-svg-icons";
 import { faUndo } from "@fortawesome/free-solid-svg-icons";
 import Tippy from "@tippyjs/react";
@@ -15,22 +14,21 @@ export function RoomIdHeader() {
   const { roomId }: { [k: string]: any } = useParams();
 
   return (
-    <CenteredRow
-      style={{
-        justifyContent: "flex-end",
-        alignItems: "center",
-        color: "gray",
-      }}
-    >
-      <div style={{ margin: 4, padding: 4 }}>
-        {t("roomidheader.roomid")} {roomId}
+    <header className="room-header">
+      <div>
+        {t("roomidheader.roomid")} <strong>{roomId}</strong>
       </div>
-      <Tippy content={<RoomMenu />} interactive placement="bottom-end">
-        <div tabIndex={0} style={{ padding: 8 }}>
+      <Tippy
+        content={<RoomMenu />}
+        interactive
+        trigger="click"
+        placement="bottom-end"
+      >
+        <button type="button" className="icon-btn" aria-label="Menu">
           <FontAwesomeIcon icon={faCogs} />
-        </div>
+        </button>
       </Tippy>
-    </CenteredRow>
+    </header>
   );
 }
 
@@ -38,22 +36,19 @@ function RoomMenu() {
   const { t, i18n } = useTranslation();
   const { setGameState, setPlayerName } = useContext(GameModelContext);
 
-  const menuItemProps = {
-    style: { margin: 8, cursor: "pointer" },
-    tabIndex: 0,
-  };
-
   return (
-    <div>
-      <div
-        {...menuItemProps}
+    <div className="menu">
+      <button
+        type="button"
         onClick={() => setGameState(InitialGameState(i18n.language))}
       >
-        <FontAwesomeIcon icon={faUndo} /> {t("roomidheader.reset_room")}
-      </div>
-      <div {...menuItemProps} onClick={() => setPlayerName("")}>
-        <FontAwesomeIcon icon={faUserEdit} /> {t("roomidheader.change_name")}
-      </div>
+        <FontAwesomeIcon icon={faUndo} fixedWidth />{" "}
+        {t("roomidheader.reset_room")}
+      </button>
+      <button type="button" onClick={() => setPlayerName("")}>
+        <FontAwesomeIcon icon={faUserEdit} fixedWidth />{" "}
+        {t("roomidheader.change_name")}
+      </button>
     </div>
   );
 }

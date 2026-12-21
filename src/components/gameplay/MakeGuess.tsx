@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 import { GameType, TeamName } from "../../state/GameState";
 import { Spectrum } from "../common/Spectrum";
+import { Clue } from "../common/Clue";
 import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
@@ -36,24 +37,18 @@ export function MakeGuess() {
       <div>
         <Spectrum spectrumCard={spectrumCard} />
         <CenteredColumn>
-          <div>
-            {t("makeguess.players_clue", { givername: clueGiver.name })}:{" "}
-            <strong>{gameState.clue}</strong>
-          </div>
-          <div>
+          <Clue
+          label={t("makeguess.players_clue", { givername: clueGiver.name })}
+          clue={gameState.clue}
+        />
+          <div className="note">
             {t("makeguess.waiting_guessing_team", {
               guessingteam: guessingTeamString,
             })}
           </div>
           <VoteStatus />
           {Object.keys(gameState.players).length < 2 && (
-            <div
-              style={{
-                margin: 12,
-                padding: "0 1em",
-                border: "1px solid black",
-              }}
-            >
+            <div className="invite">
               <p>{t("makeguess.invite_other_players")}</p>
               <p>
                 {t("makeguess.share_game_url", {
@@ -75,10 +70,10 @@ export function MakeGuess() {
         onChange={setPosition}
       />
       <CenteredColumn>
-        <div>
-          {t("makeguess.players_clue", { givername: clueGiver.name })}:{" "}
-          <strong>{gameState.clue}</strong>
-        </div>
+        <Clue
+          label={t("makeguess.players_clue", { givername: clueGiver.name })}
+          clue={gameState.clue}
+        />
         <div>
           <Button
             text={t("makeguess.guess_for_team", {

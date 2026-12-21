@@ -1,10 +1,32 @@
 import React from "react";
-import Slider from "rc-slider";
-import { CenteredColumn, CenteredRow } from "./LayoutElements";
-import { GetContrastingColors } from "./GetContrastingColors";
-import { GetContrastingText } from "./GetContrastingText";
-
 import { useTranslation } from "react-i18next";
+import { GetScore } from "../../state/GetScore";
+
+const MAX = 20;
+const CX = 200;
+const CY = 208;
+const RADIUS = 180;
+const STEP = 180 / (MAX + 1);
+
+const WEDGE_COLORS: { [score: number]: string } = {
+  2: "#ffc145",
+  3: "#ff7a66",
+  4: "#3fd0c0",
+};
+
+/** Each of the 21 values owns an equal slice of the half circle. */
+const angleOf = (value: number) => (value + 0.5) * STEP;
+
+function pointAt(angle: number, radius: number) {
+  const radians = (angle * Math.PI) / 180;
+  return [CX - radius * Math.cos(radians), CY - radius * Math.sin(radians)];
+}
+
+function wedgePath(value: number) {
+  const [x1, y1] = pointAt(value * STEP, RADIUS);
+  const [x2, y2] = pointAt((value + 1) * STEP, RADIUS);
+  return `M${CX} ${CY}L${x1} ${y1}A${RADIUS} ${RADIUS} 0 0 1 ${x2} ${y2}Z`;
+}
 
 export function Spectrum(props: {
   spectrumCard: [string, string];
@@ -14,97 +36,182 @@ export function Spectrum(props: {
   onChange?: (newValue: number) => void;
 }) {
   const { t } = useTranslation();
+  const { targetValue, onChange } = props;
+  const [left, right] = props.spectrumCard;
+  const needle = props.handleValue ?? props.guessingValue;
 
-  const [primary, secondary] = GetContrastingColors(
-    getStringHash(props.spectrumCard[0])
-  );
-  const cardBackStyle: React.CSSProperties = {
-    padding: 8,
-    fontWeight: "bold",
-  };
-  const primaryText = GetContrastingText(primary);
-  const secondaryText = GetContrastingText(secondary);
-
-  let handleStyle: React.CSSProperties = {
-    height: 18,
-    width: 18,
-    backgroundColor: "rgba(255,255,255,0.8)",
-    borderColor: "black",
+  const change = (value: number) => {
+    const next = Math.min(MAX, Math.max(0, value));
+    if (next !== needle) {
+      onChange?.(next);
+    }
   };
 
-  const dotStyle = {
-    ...handleStyle,
-    cursor: "auto",
-    bottom: -9,
-    borderWidth: 4,
-    transform: "translateX(-5px)",
+  const followPointer = (event: React.PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const scale = 400 / box.width;
+    const dx = (event.clientX - box.left) * scale - CX;
+    const dy = CY - (event.clientY - box.top) * scale;
+    const angle = 180 - (Math.atan2(Math.max(dy, 0), dx) * 180) / Math.PI;
+    change(Math.floor(angle / STEP));
   };
 
-  if (!props.onChange) {
-    handleStyle.cursor = "auto";
-    handleStyle.boxShadow = "none";
-  }
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const current = needle ?? MAX / 2;
+    const next = ({
+      ArrowLeft: current - 1,
+      ArrowDown: current - 1,
+      ArrowRight: current + 1,
+      ArrowUp: current + 1,
+      Home: 0,
+      End: MAX,
+    } as { [key: string]: number })[event.key];
+    if (next !== undefined) {
+      event.preventDefault();
+      change(next);
+    }
+  };
 
-  if (props.handleValue === undefined) {
-    handleStyle.display = "none";
-  }
+  const description =
+    `${left} – ${right}` +
+    (targetValue === undefined ? "" : `, ${t("spectrum.target")}`);
 
-  let marks: {
-    [n: number]: { style: React.CSSProperties; label: string };
-  } = {};
+  const interaction: React.SVGProps<SVGSVGElement> = onChange
+    ? {
+        role: "slider",
+        tabIndex: 0,
+        "aria-valuemin": 0,
+        "aria-valuemax": MAX,
+        "aria-valuenow": needle,
+        onKeyDown,
+        onPointerDown: (event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          followPointer(event);
+        },
+        onPointerMove: (event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            followPointer(event);
+          }
+        },
+      }
+    : { role: "img" };
 
-  if (props.targetValue !== undefined) {
-    marks[props.targetValue] = {
-      style: { fontWeight: "bold", color: "black", cursor: "auto" },
-      label: t("spectrum.target"),
-    };
-  }
-
-  if (props.guessingValue !== undefined) {
-    marks[props.guessingValue] = {
-      style: { fontWeight: "bold", color: "black", cursor: "auto" },
-      label: t("spectrum.guessing"),
-    };
-  }
+  const wedges =
+    targetValue === undefined
+      ? []
+      : [-2, -1, 0, 1, 2]
+          .map((offset) => targetValue + offset)
+          .filter((value) => value >= 0 && value <= MAX);
 
   return (
-    <div style={{ padding: 8 }}>
-      <CenteredColumn style={{ alignItems: "stretch" }}>
-        <CenteredRow style={{ justifyContent: "space-between" }}>
-          <div style={{ ...cardBackStyle, backgroundColor: primary, color: primaryText }}>
-            {props.spectrumCard[0]}
-          </div>
-          <div style={{ ...cardBackStyle, backgroundColor: secondary, color: secondaryText }}>
-            {props.spectrumCard[1]}
-          </div>
-        </CenteredRow>
-        <div style={{ padding: "16px 32px" }}>
-          <Slider
-            min={0}
-            max={20}
-            value={props.handleValue}
-            trackStyle={{
-              backgroundColor: "transparent",
+    <div className="spectrum">
+      <svg
+        className={onChange ? "dial dial--active" : "dial"}
+        viewBox="0 0 400 240"
+        aria-label={description}
+        {...interaction}
+      >
+        <path
+          d={`M4 ${CY}A196 196 0 0 1 396 ${CY}V222Q396 236 382 236H18Q4 236 4 222Z`}
+          fill="#2d2b66"
+        />
+        <path
+          d={`M${CX - RADIUS} ${CY}A${RADIUS} ${RADIUS} 0 0 1 ${
+            CX + RADIUS
+          } ${CY}Z`}
+          fill="#fff4dc"
+        />
+        {targetValue !== undefined && (
+          <g data-target={targetValue}>
+            {wedges.map((value) => {
+              const score = GetScore(targetValue, value);
+              const [x, y] = pointAt(angleOf(value), RADIUS - 19);
+              return (
+                <g key={value}>
+                  <path
+                    d={wedgePath(value)}
+                    fill={WEDGE_COLORS[score]}
+                    stroke="#fff4dc"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x={x}
+                    y={y}
+                    transform={`rotate(${angleOf(value) - 90} ${x} ${y})`}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize="19"
+                    fontWeight="900"
+                    fill="#141433"
+                  >
+                    {score}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        )}
+        {Array.from({ length: MAX + 1 }, (_, value) => {
+          const [x, y] = pointAt(angleOf(value), RADIUS + 8);
+          return (
+            <circle
+              key={value}
+              cx={x}
+              cy={y}
+              r={value % 5 === 0 ? 3 : 1.6}
+              fill="#fff4dc"
+              opacity={value === needle ? 1 : 0.5}
+            />
+          );
+        })}
+        {needle !== undefined && (
+          <g
+            className="dial-needle"
+            data-needle={needle}
+            style={{
+              transform: `rotate(${angleOf(needle) - 90}deg)`,
+              transformOrigin: `${CX}px ${CY}px`,
             }}
-            railStyle={{
-              background: `linear-gradient(90deg, ${primary} 0%, ${secondary} 100%)`,
-              height: 8,
-            }}
-            handleStyle={handleStyle}
-            onChange={props.onChange}
-            marks={marks}
-            dotStyle={dotStyle}
-          />
+          >
+            <path
+              d={`M${CX - 5} ${CY}L${CX - 2} 32H${CX + 2}L${CX + 5} ${CY}Z`}
+              fill="#e5322d"
+              stroke="#fff4dc"
+              strokeWidth="1"
+            />
+            {onChange && (
+              <circle
+                cx={CX}
+                cy="21"
+                r="15"
+                fill="#e5322d"
+                stroke="#fff4dc"
+                strokeWidth="3"
+              />
+            )}
+          </g>
+        )}
+        <circle cx={CX} cy={CY} r="27" fill="#e5322d" />
+        <circle
+          cx={CX}
+          cy={CY}
+          r="18"
+          fill="none"
+          stroke="#fff4dc"
+          strokeWidth="2"
+          opacity="0.6"
+        />
+      </svg>
+      <div className="cards">
+        <div className="card">
+          <span aria-hidden>←</span>
+          <span>{left}</span>
         </div>
-      </CenteredColumn>
+        <div className="card card--right">
+          <span>{right}</span>
+          <span aria-hidden>→</span>
+        </div>
+      </div>
     </div>
   );
-}
-
-function getStringHash(value: string) {
-  let acc = 0;
-  for (let i = 0; i < value.length; i++) {
-    acc += value.charCodeAt(i);
-  }
-  return acc;
 }

@@ -1,11 +1,14 @@
 {
   "commonfooter": {
+    "buy_game": "Buy the board game",
     "developed_by": "is designed by Wolfgang Warsch, Alex Hague and Justin Vickers.",
     "adapted_for_web": "Adapted for web",
     "adapted_for_web_by": "by Evan Bailey and Margarethe Schoen.",
     "support_patreon": "Support us on Patreon!"
   },
   "landingpage": {
+    "demo_left": "Worlds apart",
+    "demo_right": "Same wavelength",
     "create_room": "Create Room",
     "longwave": "Longwave",
     "adaptation": "is an online, real-time adaptation of the board game",

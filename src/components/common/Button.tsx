@@ -1,16 +1,12 @@
-import React from "react";
-
 export function Button(props: {
   text: string;
   onClick: () => void;
   disabled?: boolean;
+  variant?: "left" | "right" | "ghost";
 }) {
   return (
     <input
-      style={{
-        padding: 8,
-        margin: 8,
-      }}
+      className={props.variant ? `btn btn--${props.variant}` : "btn"}
       type="button"
       value={props.text}
       onClick={props.onClick}

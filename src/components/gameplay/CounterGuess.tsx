@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
 import { TeamReverse, TeamName } from "../../state/GameState";
 import { Spectrum } from "../common/Spectrum";
-import { CenteredColumn, CenteredRow } from "../common/LayoutElements";
+import { Clue } from "../common/Clue";
+import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
 import { SubmitCounterGuess } from "../../state/Votes";
@@ -30,18 +31,18 @@ export function CounterGuess() {
   const myVote = gameState.votes?.[localPlayer.id];
   const vote = (side: "left" | "right") =>
     setGameState({ votes: { ...gameState.votes, [localPlayer.id]: side } });
-  const sideArrow = (side: string | number) => (side === "left" ? " ←" : " →");
+  const sideArrow = (side: string | number) => (side === "left" ? "\u00a0←" : "\u00a0→");
 
   if (notMyTurn) {
     return (
       <div>
         <Spectrum spectrumCard={spectrumCard} guessingValue={gameState.guess} />
         <CenteredColumn>
-          <div>
-            {t("counterguess.players_clue", { givername: clueGiver.name })}:{" "}
-            <strong>{gameState.clue}</strong>
-          </div>
-          <div>
+          <Clue
+          label={t("counterguess.players_clue", { givername: clueGiver.name })}
+          clue={gameState.clue}
+        />
+          <div className="note">
             {t("counterguess.waiting_guess_team", {
               guessteam: counterGuessTeamString,
             })}
@@ -56,12 +57,12 @@ export function CounterGuess() {
     <div>
       <Spectrum spectrumCard={spectrumCard} guessingValue={gameState.guess} />
       <CenteredColumn>
-        <div>
-          {t("counterguess.players_clue", { givername: clueGiver.name })}:{" "}
-          <strong>{gameState.clue}</strong>
-        </div>
+        <Clue
+          label={t("counterguess.players_clue", { givername: clueGiver.name })}
+          clue={gameState.clue}
+        />
       </CenteredColumn>
-      <CenteredRow>
+      <div className="stack-btns">
         <Button
           text={t("counterguess.more_left")}
           onClick={() => vote("left")}
@@ -72,7 +73,7 @@ export function CounterGuess() {
           onClick={() => vote("right")}
           disabled={myVote === "right"}
         />
-      </CenteredRow>
+      </div>
       <VoteStatus
         hint={t("votes.majority") as string}
         label={sideArrow}

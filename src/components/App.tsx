@@ -2,21 +2,12 @@ import "../App.css";
 
 import { BrowserRouter, Route, Switch } from "react-router-dom";
 import { GameRoom } from "./gameplay/GameRoom";
-import { CenteredColumn } from "./common/LayoutElements";
 import { CommonFooter } from "./common/CommonFooter";
 import { LandingPage } from "./common/LandingPage";
 
-const style: React.CSSProperties = {
-  maxWidth: 500,
-  margin: 4,
-  padding: 4,
-  border: "1px solid black",
-};
-
 function App() {
   return (
-    <CenteredColumn>
-      <div style={style}>
+      <main className="app">
         <BrowserRouter>
           <Switch>
             <Route path="/:roomId">
@@ -28,8 +19,7 @@ function App() {
           </Switch>
           <CommonFooter />
         </BrowserRouter>
-      </div>
-    </CenteredColumn>
+      </main>
   );
 }
 

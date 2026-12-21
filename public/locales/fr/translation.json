@@ -1,11 +1,14 @@
 {
   "commonfooter": {
+    "buy_game": "Acheter le jeu de société",
     "developed_by": "est conçu par Wolfgang Warsch, Alex Hague et Justin Vickers.",
     "adapted_for_web": "Adapté pour le web",
     "adapted_for_web_by": "par Evan Bailey et Margarethe Schoen.",
     "support_patreon": "Soutenez-nous sur Patreon !"
   },
   "landingpage": {
+    "demo_left": "Sur une autre planète",
+    "demo_right": "Même longueur d'onde",
     "create_room": "Créer un Salon",
     "longwave": "Grandes ondes",
     "adaptation": "est une adaptation en ligne en temps réel du jeu de société",

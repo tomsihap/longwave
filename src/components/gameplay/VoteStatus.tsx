@@ -22,17 +22,21 @@ export function VoteStatus(props: {
 
   return (
     <CenteredColumn>
-      {props.hint && <em style={{ textAlign: "center" }}>{props.hint}</em>}
-      <div style={{ textAlign: "center" }}>
+      {props.hint && <div className="note">{props.hint}</div>}
+      <div className="votes">
         {voters.map((id) => (
-          <span key={id} style={{ margin: "0 6px", whiteSpace: "nowrap" }}>
-            {votes[id] === undefined ? "⏳" : "✅"} {gameState.players[id].name}
+          <span
+            key={id}
+            className={votes[id] === undefined ? "chip" : "chip chip--done"}
+          >
+            {votes[id] === undefined ? "⏳" : "✅"} {gameState.players[id].name}
             {votes[id] !== undefined && props.label?.(votes[id])}
           </span>
         ))}
       </div>
       {props.onForce && votes[localPlayer.id] !== undefined && (
         <Button
+          variant="ghost"
           text={t("votes.force")}
           onClick={() => {
             if (window.confirm(t("votes.force_confirm") as string)) {

@@ -2,7 +2,7 @@ import React, { useRef, useContext, useState } from "react";
 
 import { GameType, RoundPhase } from "../../state/GameState";
 import { Spectrum } from "../common/Spectrum";
-import { CenteredColumn, CenteredRow } from "../common/LayoutElements";
+import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
 import { RandomSpectrumTarget } from "../../state/RandomSpectrumTarget";
@@ -38,7 +38,7 @@ export function GiveClue() {
           <Spectrum spectrumCard={spectrumCard} />
         </Animate>
         <CenteredColumn>
-          <div>
+          <div className="subtitle">
             {t("giveclue.waiting_for_clue", { givername: clueGiver.name })}
           </div>
         </CenteredColumn>
@@ -68,7 +68,11 @@ export function GiveClue() {
     <div>
       {gameState.gameType !== GameType.Cooperative && (
         <CenteredColumn style={{ alignItems: "flex-end" }}>
-          <Button text={t("giveclue.draw_other_hand")} onClick={redrawCard} />
+          <Button
+            variant="ghost"
+            text={t("giveclue.draw_other_hand")}
+            onClick={redrawCard}
+          />
         </CenteredColumn>
       )}
       <Animate animation="wipe-reveal-right">
@@ -78,8 +82,10 @@ export function GiveClue() {
         />
       </Animate>
       <CenteredColumn>
-        <CenteredRow>
+        <div className="field-row">
           <input
+            className="field"
+            enterKeyHint="send"
             type="text"
             placeholder={t("giveclue.clue")}
             ref={inputElement}
@@ -104,7 +110,7 @@ export function GiveClue() {
               </ul>
             </div>
           </Info>
-        </CenteredRow>
+        </div>
         <Button
           text={t("giveclue.give_clue")}
           onClick={submit}

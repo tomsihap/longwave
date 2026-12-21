@@ -1,11 +1,14 @@
 {
   "commonfooter": {
+    "buy_game": "Comprar o jogo de tabuleiro",
     "developed_by": "foi desenvolvido por Wolfgang Warsch, Alex Hague and Justin Vickers.",
     "adapted_for_web": "Adaptado para web",
     "adapted_for_web_by": "por Evan Bailey e Margarethe Schoen.",
     "support_patreon": "Suporte-nos no Patreon!"
   },
   "landingpage": {
+    "demo_left": "Em outro planeta",
+    "demo_right": "Na mesma sintonia",
     "create_room": "Criar Sala",
     "longwave": "Longwave",
     "adaptation": "é uma adaptação online em tempo real do jogo de tabuleiro",

@@ -1,11 +1,14 @@
 {
   "commonfooter": {
+    "buy_game": "Comprar el juego de mesa",
     "developed_by": "ha sido diseñado por Wolfgang Warsch, Alex Hague y Justin Vickers.",
     "adapted_for_web": "Adaptado para la web",
     "adapted_for_web_by": "por Evan Bailey y Margarethe Schoen.",
     "support_patreon": "¡Apóyanos en Patreon!"
   },
   "landingpage": {
+    "demo_left": "En otro planeta",
+    "demo_right": "En la misma onda",
     "create_room": "Crear sala",
     "longwave": "Longwave",
     "adaptation": "es una adaptación online en tiempo real del juego de mesa",

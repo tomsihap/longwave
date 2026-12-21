@@ -1,6 +1,5 @@
 import React, { useState, useContext } from "react";
 import { GameType, Team, TeamName } from "../../state/GameState";
-import { CenteredRow, CenteredColumn } from "../common/LayoutElements";
 import { GameModelContext } from "../../state/GameModelContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTimesCircle } from "@fortawesome/free-solid-svg-icons";
@@ -14,49 +13,42 @@ export function Scoreboard() {
   const { t } = useTranslation();
   const { gameState } = useContext(GameModelContext);
 
-  const style = {
-    borderTop: "1px solid black",
-    margin: 16,
-    paddingTop: 16,
-    alignItems: "center",
-  };
-
   if (gameState.gameType === GameType.Freeplay) {
     return (
-      <CenteredColumn style={style}>
-        <em>{t("scoreboard.free_play")}</em>
-        <CenteredRow style={{ flexWrap: "wrap" }}>
+      <section className="panel">
+        <strong>{t("scoreboard.free_play")}</strong>
+        <div className="players">
           {Object.keys(gameState.players).map(toPlayerRow)}
-        </CenteredRow>
-      </CenteredColumn>
+        </div>
+      </section>
     );
   }
 
   if (gameState.gameType === GameType.Cooperative) {
     const cardsRemaining = 7 + gameState.coopBonusTurns - gameState.turnsTaken;
     return (
-      <CenteredColumn style={style}>
-        <em>
+      <section className="panel">
+        <strong>
           {t("scoreboard.coop_score")}: {gameState.coopScore}{" "}
           {t("scoreboard.points")}
-        </em>
+        </strong>
         <div>
           {cardsRemaining === 0
             ? t("scoreboard.last_card")
             : t("scoreboard.card_remaining") + ": " + cardsRemaining}
         </div>
-        <CenteredRow style={{ flexWrap: "wrap" }}>
+        <div className="players">
           {Object.keys(gameState.players).map(toPlayerRow)}
-        </CenteredRow>
-      </CenteredColumn>
+        </div>
+      </section>
     );
   }
 
   return (
-    <CenteredRow style={style}>
+    <div className="teams">
       <TeamColumn team={Team.Left} score={gameState.leftScore} />
       <TeamColumn team={Team.Right} score={gameState.rightScore} />
-    </CenteredRow>
+    </div>
   );
 }
 
@@ -69,13 +61,13 @@ function TeamColumn(props: { team: Team; score: number }) {
   );
 
   return (
-    <CenteredColumn style={{ alignItems: "flex-start" }}>
-      <div>
-        {TeamName(props.team, t)}: <AnimatableScore score={props.score} />{" "}
-        {t("scoreboard.points")}
+    <div className={props.team === Team.Left ? "team" : "team team--right"}>
+      <div className="team-name">{TeamName(props.team, t)}</div>
+      <div className="team-score">
+        <AnimatableScore score={props.score} />
       </div>
-      {members.map(toPlayerRow)}
-    </CenteredColumn>
+      <div className="players">{members.map(toPlayerRow)}</div>
+    </div>
   );
 }
 
@@ -97,9 +89,10 @@ function AnimatableScore(props: { score: number }) {
         animation="fade-disappear-up"
         style={{
           position: "absolute",
-          fontSize: "small",
-          top: -16,
-          right: 0,
+          fontSize: 22,
+          top: -4,
+          left: "110%",
+          color: "var(--mustard)",
         }}
       >
         +{props.score - lastScore.current}
@@ -117,33 +110,24 @@ function PlayerRow(props: { playerId: string }) {
   const player = gameState.players[props.playerId];
   const [hovered, setHovered] = useState(false);
 
-  const iconContainerStyle = {
-    marginLeft: 4,
-    width: 20,
-  };
-
   return (
     <div
-      style={{ marginLeft: 16, display: "flex", flexFlow: "row" }}
+      className="chip"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {player.name}
-      {hovered ? (
-        <div
-          style={{
-            ...iconContainerStyle,
-            cursor: "pointer",
-          }}
+      {hovered && (
+        <button
+          type="button"
+          aria-label="×"
           onClick={() => {
             delete gameState.players[props.playerId];
             setGameState(gameState);
           }}
         >
           <FontAwesomeIcon icon={faTimesCircle} />
-        </div>
-      ) : (
-        <div style={iconContainerStyle} />
+        </button>
       )}
     </div>
   );

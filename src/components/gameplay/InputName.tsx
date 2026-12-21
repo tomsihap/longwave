@@ -17,10 +17,15 @@ export function InputName(props: { setName: (name: string) => void }) {
   return (
     <CenteredColumn>
       <LongwaveAppTitle />
-      <div>{t("inputname.your_name")}:</div>
+      <label className="subtitle" htmlFor="player-name">
+        {t("inputname.your_name")}
+      </label>
+      <div className="stack">
       <input
         type="text"
-        style={{ margin: 16 }}
+        id="player-name"
+        className="field"
+        autoComplete="nickname"
         ref={inputRef}
         onKeyDown={(event) => {
           if (event.key === "Enter") {
@@ -30,6 +35,7 @@ export function InputName(props: { setName: (name: string) => void }) {
         maxLength={40}
       />
       <Button text="OK" onClick={submit} />
+      </div>
     </CenteredColumn>
   );
 }

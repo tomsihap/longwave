@@ -1,5 +1,4 @@
 import "./index.css";
-import "rc-slider/assets/index.css";
 import "tippy.js/dist/tippy.css";
 
 import React, { Suspense } from "react";

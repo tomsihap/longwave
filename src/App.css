@@ -1,61 +1,457 @@
-.App {
+.app {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 14px max(20px, env(safe-area-inset-bottom));
+}
+
+.title {
+  margin: 20px 0 10px;
+  text-align: center;
+  font-size: clamp(38px, 12vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  text-shadow: 0 3px 0 var(--coral), 0 6px 0 var(--mustard),
+    0 9px 0 var(--teal);
+}
+
+.subtitle {
+  margin: 14px 0 6px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lead {
+  margin: 18px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.lead strong,
+.lead em {
+  color: var(--cream);
+}
+
+.note {
+  margin: 8px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Controls */
+
+.btn {
+  min-height: 50px;
+  max-width: 100%;
+  margin: 7px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 800;
+  white-space: normal;
+  color: var(--night);
+  background: var(--mustard);
+  box-shadow: 0 4px 0 #c98a16;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.btn--left {
+  background: var(--coral);
+  box-shadow: 0 4px 0 #b9402f;
+}
+
+.btn--right {
+  background: var(--teal);
+  box-shadow: 0 4px 0 #1b8b80;
+}
+
+.btn--ghost {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 15px;
+  color: var(--cream);
+  background: var(--night-3);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+}
+
+.field {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--night);
+  background: var(--cream);
+}
+
+.field::placeholder {
+  color: #77718c;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 20px;
+  color: var(--cream);
+  background: var(--night-3);
+  cursor: pointer;
+}
+
+.field-row + .btn,
+.field + .btn {
+  margin-top: 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+}
+
+.stack-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.stack-btns .btn {
+  margin: 0;
+}
+
+/* Room header and menus */
+
+.room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tippy-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 16px;
+  color: var(--cream);
+  background: var(--night-3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tippy-content {
+  padding: 12px 14px;
+}
+
+.tippy-arrow {
+  color: var(--night-3);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  margin: -6px -8px;
+}
+
+.menu button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dial */
+
+.spectrum {
+  margin: 10px 0 14px;
+}
+
+.dial {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dial--active {
+  cursor: grab;
+  touch-action: none;
+}
+
+.dial--active:active {
+  cursor: grabbing;
+}
+
+.dial-needle {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.dial--active .dial-needle {
+  transition: transform 0.08s linear;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 62px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: clamp(15px, 4.3vw, 19px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--night);
+  background: var(--mustard);
+}
+
+.card > span:not([aria-hidden]) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.card--right {
+  text-align: right;
+  background: var(--lilac);
+}
+
+/* Round */
+
+.clue {
+  margin: 4px 0 8px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.clue span {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.clue strong {
+  display: block;
+  font-size: clamp(26px, 8vw, 36px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.result {
+  margin: 4px 0;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--night);
+  background: var(--cream);
+}
+
+.winner {
+  margin: 14px 0 6px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--mustard);
+}
+
+.invite {
+  margin: 12px 0;
+  padding: 4px 16px;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.votes,
+.players {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 6px;
+  margin: 8px 0;
 }
 
-.App-link {
-  color: #61dafb;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  background: var(--night-3);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.chip--done {
+  color: var(--night);
+  background: var(--cream);
 }
+
+.chip button {
+  margin: -5px -12px -5px 4px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  font-size: 18px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Teams */
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0;
+}
+
+.team {
+  min-width: 0;
+  padding: 14px 10px;
+  border-radius: 20px;
+  text-align: center;
+  background: var(--night-2);
+  border: 2px solid var(--coral);
+}
+
+.team--right {
+  border-color: var(--teal);
+}
+
+.team-name {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--coral);
+}
+
+.team--right .team-name {
+  color: var(--teal);
+}
+
+.team-score {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.panel {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  text-align: center;
+  background: var(--night-2);
+}
+
+.previous .spectrum {
+  max-width: 320px;
+  margin: 8px auto;
+}
+
+.previous .card {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.previous .clue strong {
+  font-size: 22px;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer p {
+  margin: 0 0 4px;
+}
+
+.footer > a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+/* Animations */
 
 .wipe-reveal-right {
-  overflow: hidden;
-  position: relative;
+  clip-path: inset(0 100% 0 0);
 }
 
-.wipe-reveal-right::after {
-  content: " ";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  z-index: 2;
-  transition: all 1s linear;
-}
-
-.wipe-reveal-right.animate::after {
-  transform: translateX(100%);
+.wipe-reveal-right.animate {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s ease-out;
 }
 
 .fade-disappear-up {
@@ -65,4 +461,13 @@
 .fade-disappear-up.animate {
   transform: translateY(-100%);
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

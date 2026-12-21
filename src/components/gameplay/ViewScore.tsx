@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { GetScore } from "../../state/GetScore";
 import { CenteredColumn, CenteredRow } from "../common/LayoutElements";
 import { Spectrum } from "../common/Spectrum";
+import { Clue } from "../common/Clue";
 import { Button } from "../common/Button";
 import {
   GameType,
@@ -45,15 +46,15 @@ export function ViewScore() {
         targetValue={gameState.spectrumTarget}
       />
       <CenteredColumn>
-        <div>
-          {t("viewscore.player_clue", { givername: clueGiver.name })}:{" "}
-          <strong>{gameState.clue}</strong>
-        </div>
-        <div>
+        <Clue
+          label={t("viewscore.player_clue", { givername: clueGiver.name })}
+          clue={gameState.clue}
+        />
+        <div className="result">
           {t("viewscore.score")}: {score} {t("viewscore.points")}!
         </div>
         {gameState.gameType === GameType.Teams && (
-          <div>
+          <div className="note">
             {TeamName(TeamReverse(clueGiver.team), t)} {t("viewscore.got")}{" "}
             {wasCounterGuessCorrect
               ? t("viewscore.1_point_correct_guess")
@@ -100,7 +101,7 @@ function NextTurnOrEndGame() {
   if (gameState.leftScore >= 10 && gameState.leftScore > gameState.rightScore) {
     return (
       <>
-        <div>
+        <div className="winner">
           {t("viewscore.winning_team", { winnerteam: TeamName(Team.Left, t) })}
         </div>
         {resetButton}
@@ -114,7 +115,7 @@ function NextTurnOrEndGame() {
   ) {
     return (
       <>
-        <div>
+        <div className="winner">
           {t("viewscore.winning_team", { winnerteam: TeamName(Team.Right, t) })}
         </div>
         {resetButton}
@@ -128,7 +129,7 @@ function NextTurnOrEndGame() {
   ) {
     return (
       <>
-        <div>{t("viewscore.game_finished")}</div>
+        <div className="winner">{t("viewscore.game_finished")}</div>
         <div>
           {t("viewscore.final_score_team")}:{" "}
           <strong>

@@ -1,11 +1,14 @@
 {
     "commonfooter": {
+    "buy_game": "Brettspiel kaufen",
         "developed_by": "wurde von Wolfgang Warsch, Alex Hague und Justin Vickers entwickelt.",
         "adapted_for_web": "Adapted for web",
         "adapted_for_web_by": "von Evan Bailey und Margarethe Schoen.",
         "support_patreon": "Support us on Patreon!"
     },
     "landingpage": {
+    "demo_left": "Meilenweit entfernt",
+    "demo_right": "Gleiche Wellenlänge",
         "create_room":"Erzeuge Raum",
         "longwave": "Longwave",
         "adaptation": "ist eine Online in Realzeit laufende Adaption des Spiels",

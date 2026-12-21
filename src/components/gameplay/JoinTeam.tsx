@@ -1,5 +1,5 @@
 import React from "react";
-import { CenteredRow, CenteredColumn } from "../common/LayoutElements";
+import { CenteredColumn } from "../common/LayoutElements";
 import { RoundPhase, Team, TeamName } from "../../state/GameState";
 import { Button } from "../common/Button";
 import { LongwaveAppTitle } from "../common/Title";
@@ -46,38 +46,39 @@ export function JoinTeam() {
   return (
     <CenteredColumn>
       <LongwaveAppTitle />
-      <div>{t("jointeam.join_team")}:</div>
-      <CenteredRow
-        style={{
-          alignItems: "flex-start",
-          alignSelf: "stretch",
-        }}
-      >
-        <CenteredColumn>
-          <div>{TeamName(Team.Left, t)}</div>
+      <div className="subtitle">{t("jointeam.join_team")}</div>
+      <div className="teams">
+        <div className="team">
+          <div className="team-name">{TeamName(Team.Left, t)}</div>
           {leftTeam.map((playerId) => (
-            <div key={playerId}>{gameState.players[playerId].name}</div>
+            <div key={playerId} style={{ margin: "6px 0" }}>
+              <span className="chip">{gameState.players[playerId].name}</span>
+            </div>
           ))}
           <div>
             <Button
+              variant="left"
               text={t("jointeam.join_left")}
               onClick={() => joinTeam(Team.Left)}
             />
           </div>
-        </CenteredColumn>
-        <CenteredColumn>
-          <div>{TeamName(Team.Right, t)}</div>
+        </div>
+        <div className="team team--right">
+          <div className="team-name">{TeamName(Team.Right, t)}</div>
           {rightTeam.map((playerId) => (
-            <div key={playerId}>{gameState.players[playerId].name}</div>
+            <div key={playerId} style={{ margin: "6px 0" }}>
+              <span className="chip">{gameState.players[playerId].name}</span>
+            </div>
           ))}
           <div>
             <Button
+              variant="right"
               text={t("jointeam.join_right")}
               onClick={() => joinTeam(Team.Right)}
             />
           </div>
-        </CenteredColumn>
-      </CenteredRow>
+        </div>
+      </div>
       {gameState.roundPhase === RoundPhase.PickTeams && (
         <Button text={t("jointeam.start_game")} onClick={startGame} />
       )}

@@ -1,6 +1,6 @@
 import React from "react";
 import { GameType, RoundPhase } from "../../state/GameState";
-import { CenteredRow, CenteredColumn } from "../common/LayoutElements";
+import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { LongwaveAppTitle } from "../common/Title";
 import { useContext } from "react";
@@ -31,7 +31,7 @@ export function SetupGame() {
   return (
     <CenteredColumn>
       <LongwaveAppTitle />
-      <CenteredRow style={{ flexWrap: "wrap" }}>
+      <div className="stack">
         <Button
           text={t("setupgame.standard_game")}
           onClick={() => startGame(GameType.Teams)}
@@ -44,7 +44,7 @@ export function SetupGame() {
           text={t("setupgame.free_game")}
           onClick={() => startGame(GameType.Freeplay)}
         />
-      </CenteredRow>
+      </div>
     </CenteredColumn>
   );
 }

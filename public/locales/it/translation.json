@@ -1,11 +1,14 @@
   {
   "commonfooter": {
+    "buy_game": "Acquista il gioco da tavolo",
     "developed_by": "è stato ideato da Wolfgang Warsch, Alex Hague e Justin Vickers.",
     "adapted_for_web": "Riadattato per il web",
     "adapted_for_web_by": "da Evan Bailey e Margarethe Schoen.",
     "support_patreon": "Supportaci su Patreon!"
   },
   "landingpage": {
+    "demo_left": "Su un altro pianeta",
+    "demo_right": "Sulla stessa lunghezza d'onda",
     "create_room": "Crea stanza",
     "longwave": "Longwave",
     "adaptation": "è una version online, riadattata per l'interazione real-time, del gioco da tavolo",
