@@ -118,5 +118,16 @@
     "your_turn_hint": "Gib einen Hinweis auf das Ziel.",
     "next_turn": "Nächste Runde",
     "turn_skipped": "Zug von {{name}} übersprungen: 0 Punkte für alle"
+  },
+  "round": {
+    "own_arrow": "Mein Zeiger",
+    "average": "Durchschnitt der Gruppe",
+    "own_points": "Du: +{{points}} Punkte",
+    "host_rule": "Als Spielleiter erhältst du die Punkte des Durchschnitts.",
+    "shared_points": "Durchschnitt: +{{points}} für die gemeinsame Wertung",
+    "average_points": "Durchschnitt: {{points}} Punkte",
+    "not_played": "Du hast diese Runde nicht mitgespielt.",
+    "this_round": "Runde",
+    "total": "Gesamt"
   }
 }

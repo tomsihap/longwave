@@ -33,6 +33,8 @@ export function Spectrum(props: {
   handleValue?: number;
   targetValue?: number;
   guessingValue?: number;
+  averageValue?: number;
+  otherValues?: { id: string; name: string; value: number }[];
   onChange?: (newValue: number) => void;
 }) {
   const { t } = useTranslation();
@@ -103,6 +105,14 @@ export function Spectrum(props: {
           .map((offset) => targetValue + offset)
           .filter((value) => value >= 0 && value <= MAX);
 
+  // Players on the same value are stacked towards the center.
+  const stacks: { [value: number]: number } = {};
+  const others = (props.otherValues ?? []).map((other) => {
+    const depth = (stacks[other.value] = (stacks[other.value] ?? -1) + 1);
+    const [x, y] = pointAt(angleOf(other.value), RADIUS - 50 - depth * 25);
+    return { ...other, x, y };
+  });
+
   return (
     <div className="spectrum">
       <svg
@@ -164,6 +174,42 @@ export function Spectrum(props: {
             />
           );
         })}
+        {props.averageValue !== undefined && (
+          <line
+            data-average={props.averageValue}
+            x1={CX}
+            y1={CY}
+            x2={pointAt(angleOf(props.averageValue), RADIUS - 4)[0]}
+            y2={pointAt(angleOf(props.averageValue), RADIUS - 4)[1]}
+            stroke="#141433"
+            strokeWidth="5"
+            strokeDasharray="9 6"
+          />
+        )}
+        {others.map(({ id, name, value, x, y }) => (
+          <g key={id} data-other={value}>
+            <title>{name}</title>
+            <circle
+              cx={x}
+              cy={y}
+              r="12"
+              fill="#c8b1f5"
+              stroke="#141433"
+              strokeWidth="2"
+            />
+            <text
+              x={x}
+              y={y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="13"
+              fontWeight="900"
+              fill="#141433"
+            >
+              {Array.from(name)[0]?.toUpperCase()}
+            </text>
+          </g>
+        ))}
         {needle !== undefined && (
           <g
             className="dial-needle"

@@ -56,6 +56,7 @@ export type TurnSummaryModel = {
   clue: string;
   spectrumTarget: number;
   guess: number;
+  positions?: { [playerId: string]: number };
 };
 
 export interface GameState {

@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
 import { GetScore } from "../../state/GetScore";
 import { CenteredColumn, CenteredRow } from "../common/LayoutElements";
-import { Spectrum } from "../common/Spectrum";
+import { RoundDial } from "./RoundDial";
+import { RoundScore } from "./RoundScore";
 import { Clue } from "../common/Clue";
 import { Button } from "../common/Button";
 import {
@@ -49,26 +50,34 @@ export function ViewScore() {
 
   return (
     <div>
-      <Spectrum
+      <RoundDial
         spectrumCard={spectrumCard}
-        handleValue={gameState.guess}
-        targetValue={gameState.spectrumTarget}
+        target={gameState.spectrumTarget}
+        average={gameState.guess}
+        positions={gameState.lastPositions}
       />
       <CenteredColumn>
         <Clue
           label={t("viewscore.player_clue", { givername: clueGiver.name })}
           clue={gameState.clue}
         />
-        <div className="result">
-          {t("viewscore.score")}: {score} {t("viewscore.points")}!
-        </div>
-        {gameState.gameType === GameType.Teams && (
-          <div className="note">
-            {TeamName(TeamReverse(clueGiver.team), t)} {t("viewscore.got")}{" "}
-            {wasCounterGuessCorrect
-              ? t("viewscore.1_point_correct_guess")
-              : t("viewscore.0_point_wrong_guess")}
-          </div>
+        {gameState.gameType === GameType.Teams ? (
+          <>
+            <div className="note">
+              {TeamName(clueGiver.team, t)} · {t("round.average")}
+            </div>
+            <div className="result">
+              {t("viewscore.score")}: {score} {t("viewscore.points")}!
+            </div>
+            <div className="note">
+              {TeamName(TeamReverse(clueGiver.team), t)} {t("viewscore.got")}{" "}
+              {wasCounterGuessCorrect
+                ? t("viewscore.1_point_correct_guess")
+                : t("viewscore.0_point_wrong_guess")}
+            </div>
+          </>
+        ) : (
+          <RoundScore />
         )}
         <NextTurnOrEndGame />
       </CenteredColumn>

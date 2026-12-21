@@ -118,5 +118,16 @@
     "your_turn_hint": "Da una pista sobre el objetivo.",
     "next_turn": "Siguiente turno",
     "turn_skipped": "Turno de {{name}} saltado: 0 puntos para todos"
+  },
+  "round": {
+    "own_arrow": "Mi flecha",
+    "average": "Media del grupo",
+    "own_points": "Tú: +{{points}} puntos",
+    "host_rule": "Como guía, recibes los puntos de la media del grupo.",
+    "shared_points": "Media del grupo: +{{points}} a la puntuación común",
+    "average_points": "Media del grupo: {{points}} puntos",
+    "not_played": "No has jugado esta ronda.",
+    "this_round": "Ronda",
+    "total": "Total"
   }
 }

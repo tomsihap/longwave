@@ -118,5 +118,16 @@
     "your_turn_hint": "Dai un indizio sul bersaglio.",
     "next_turn": "Prossimo turno",
     "turn_skipped": "Turno di {{name}} saltato: 0 punti per tutti"
+  },
+  "round": {
+    "own_arrow": "La mia freccia",
+    "average": "Media del gruppo",
+    "own_points": "Tu: +{{points}} punti",
+    "host_rule": "Come guida, ottieni i punti della media del gruppo.",
+    "shared_points": "Media del gruppo: +{{points}} al punteggio comune",
+    "average_points": "Media del gruppo: {{points}} punti",
+    "not_played": "Non hai giocato questo turno.",
+    "this_round": "Turno",
+    "total": "Totale"
   }
 }

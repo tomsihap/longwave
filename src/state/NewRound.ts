@@ -34,6 +34,7 @@ export function NewRound(
       clueGiverName: gameModel.clueGiver.name,
       clue: gameState.clue,
       guess: gameState.guess,
+      positions: gameState.lastPositions,
     };
   }
 

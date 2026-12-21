@@ -118,5 +118,16 @@
     "your_turn_hint": "You are the host: give a clue to the target.",
     "next_turn": "Next turn",
     "turn_skipped": "{{name}}'s turn skipped: 0 points for everyone"
+  },
+  "round": {
+    "own_arrow": "My arrow",
+    "average": "Group average",
+    "own_points": "You: +{{points}} points",
+    "host_rule": "As the host, you score the group average.",
+    "shared_points": "Group average: +{{points}} to the shared score",
+    "average_points": "Group average: {{points}} points",
+    "not_played": "You did not play this round.",
+    "this_round": "Round",
+    "total": "Total"
   }
 }

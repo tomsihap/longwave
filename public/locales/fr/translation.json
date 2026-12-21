@@ -76,7 +76,7 @@
     "free_play": "Partie Libre",
     "last_card": "Dernière carte !",
     "card_remaining": "Cartes restantes",
-    "coop_score": "Score Coopératif",
+    "coop_score": "Score commun du groupe",
     "points": "POINTS"
   },
   "setupgame": {
@@ -118,5 +118,16 @@
     "your_turn_hint": "Vous êtes MJ : faites deviner la cible avec un indice.",
     "next_turn": "Tour suivant",
     "turn_skipped": "Tour de {{name}} passé : 0 point pour tout le monde"
+  },
+  "round": {
+    "own_arrow": "Ma flèche",
+    "average": "Moyenne",
+    "own_points": "Vous : +{{points}} points",
+    "host_rule": "En tant que MJ, vous marquez les points de la moyenne du groupe.",
+    "shared_points": "Moyenne du groupe : +{{points}} au score commun",
+    "average_points": "Moyenne du groupe : {{points}} points",
+    "not_played": "Vous n'avez pas joué cette manche.",
+    "this_round": "Manche",
+    "total": "Total"
   }
 }

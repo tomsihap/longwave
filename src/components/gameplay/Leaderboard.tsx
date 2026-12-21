@@ -26,6 +26,10 @@ export function Leaderboard() {
             : t("scoreboard.card_remaining") + ": " + cardsRemaining}
         </div>
       )}
+      <div className="ranking-head">
+        {roundOver && <span>{t("round.this_round")}</span>}
+        <span>{t("round.total")}</span>
+      </div>
       <ol className={gameOver ? "ranking ranking--final" : "ranking"}>
         {RankPlayers(gameState).map(({ id, rank, score }) => {
           const gain = roundOver ? RoundPoints(gameState, id) : null;

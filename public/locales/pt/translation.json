@@ -114,5 +114,16 @@
     "your_turn_hint": "Dê uma dica sobre o alvo.",
     "next_turn": "Próximo turno",
     "turn_skipped": "Vez de {{name}} pulada: 0 pontos para todos"
+  },
+  "round": {
+    "own_arrow": "Minha seta",
+    "average": "Média do grupo",
+    "own_points": "Você: +{{points}} pontos",
+    "host_rule": "Como mestre, você recebe os pontos da média do grupo.",
+    "shared_points": "Média do grupo: +{{points}} na pontuação comum",
+    "average_points": "Média do grupo: {{points}} pontos",
+    "not_played": "Você não jogou esta rodada.",
+    "this_round": "Rodada",
+    "total": "Total"
   }
 }
