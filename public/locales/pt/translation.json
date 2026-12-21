@@ -94,6 +94,8 @@
     "got": "obtém"
   },
   "votes": {
+    "average": "A resposta será a média das posições da equipe.",
+    "majority": "A maioria vence. Em caso de empate, alguém precisa mudar de ideia.",
     "force": "Enviar sem esperar",
     "force_confirm": "Alguns jogadores ainda não confirmaram. Continuar sem eles?"
   }

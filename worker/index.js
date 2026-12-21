@@ -139,8 +139,8 @@ export class Room extends DurableObject {
         nextPlayers[id] = { ...nextPlayers[id], team: player.team };
       }
     }
-    // Moving the guess or changing phase cancels agreements.
-    const clearsVotes = "guess" in fields || "roundPhase" in fields;
+    // Votes only last for the current phase.
+    const clearsVotes = "roundPhase" in fields;
     const next = {
       ...this.state,
       ...fields,
@@ -151,7 +151,7 @@ export class Room extends DurableObject {
     for (const [id, vote] of newVotes) {
       const isValid =
         next.roundPhase === RoundPhase.MakeGuess
-          ? vote === next.guess
+          ? Number.isInteger(vote) && vote >= 0 && vote <= 20
           : vote === "left" || vote === "right";
       if (!isValid || !voters.includes(id)) {
         return null;

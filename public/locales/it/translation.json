@@ -98,6 +98,8 @@
     "got": "riceve"
   },
   "votes": {
+    "average": "La risposta sarà la media delle posizioni della squadra.",
+    "majority": "Vince la maggioranza. In caso di parità, qualcuno deve cambiare idea.",
     "force": "Invia senza aspettare",
     "force_confirm": "Alcuni giocatori non hanno ancora confermato. Continuare senza di loro?"
   }

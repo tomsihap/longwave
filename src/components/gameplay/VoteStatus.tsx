@@ -6,6 +6,7 @@ import { Button } from "../common/Button";
 import { CenteredColumn } from "../common/LayoutElements";
 
 export function VoteStatus(props: {
+  hint?: string;
   label?: (vote: string | number) => string;
   /** Submits without the missing players; offered once the player has voted. */
   onForce?: () => void;
@@ -21,6 +22,7 @@ export function VoteStatus(props: {
 
   return (
     <CenteredColumn>
+      {props.hint && <em style={{ textAlign: "center" }}>{props.hint}</em>}
       <div style={{ textAlign: "center" }}>
         {voters.map((id) => (
           <span key={id} style={{ margin: "0 6px", whiteSpace: "nowrap" }}>

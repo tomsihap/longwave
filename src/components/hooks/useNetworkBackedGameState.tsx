@@ -61,9 +61,8 @@ function buildPatch(
 function applyPatch(state: GameState, patch: Patch): GameState {
   const players = { ...state.players, ...patch.players };
   patch.removed.forEach((id) => delete players[id]);
-  // As on the server: moving the guess or changing phase cancels agreements.
-  const clearsVotes =
-    patch.set.guess !== undefined || patch.set.roundPhase !== undefined;
+  // As on the server: votes only last for the current phase.
+  const clearsVotes = patch.set.roundPhase !== undefined;
   const votes = { ...(clearsVotes ? {} : state.votes), ...patch.votes };
   return { ...state, ...patch.set, players, votes };
 }

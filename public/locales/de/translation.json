@@ -98,6 +98,8 @@
         "got": "erhielt"
     },
   "votes": {
+    "average": "Es zählt der Durchschnitt der Positionen eures Teams.",
+    "majority": "Die Mehrheit entscheidet. Bei Gleichstand muss jemand umstimmen.",
     "force": "Ohne Warten abschicken",
     "force_confirm": "Einige Spieler haben noch nicht zugestimmt. Ohne sie fortfahren?"
   }

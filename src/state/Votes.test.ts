@@ -1,0 +1,50 @@
+import { GameState, GameType, InitialGameState, RoundPhase } from "./GameState";
+import { ResolveVotes } from "./Votes";
+
+const game = (changes: Partial<GameState>): GameState => ({
+  ...InitialGameState("fr"),
+  players: {
+    A: { name: "A", team: 1 },
+    B: { name: "B", team: 1 },
+    C: { name: "C", team: 1 },
+    D: { name: "D", team: 2 },
+    E: { name: "E", team: 2 },
+  },
+  clueGiver: "A",
+  roundPhase: RoundPhase.MakeGuess,
+  ...changes,
+});
+
+test("waits for every teammate, then averages their positions", () => {
+  expect(ResolveVotes(game({ votes: { B: 4 } }))).toBeNull();
+  expect(ResolveVotes(game({ votes: { B: 4, C: 14 } }))).toEqual({
+    guess: 9,
+    roundPhase: RoundPhase.CounterGuess,
+  });
+});
+
+test("scores a cooperative round on the average", () => {
+  const votes = { B: 8, C: 12, D: 10, E: 10 };
+  const next = ResolveVotes(
+    game({ gameType: GameType.Cooperative, spectrumTarget: 10, votes })
+  );
+  expect(next).toMatchObject({ guess: 10, coopScore: 3, coopBonusTurns: 1 });
+});
+
+test("shows the average in free play", () => {
+  const votes = { B: 0, C: 0, D: 20, E: 20 };
+  expect(ResolveVotes(game({ gameType: GameType.Freeplay, votes }))).toEqual({
+    guess: 10,
+    roundPhase: RoundPhase.ViewScore,
+  });
+});
+
+test("needs a majority to pick a side", () => {
+  const counter = { roundPhase: RoundPhase.CounterGuess };
+  expect(
+    ResolveVotes(game({ ...counter, votes: { D: "left", E: "right" } }))
+  ).toBeNull();
+  expect(
+    ResolveVotes(game({ ...counter, votes: { D: "left", E: "left" } }))
+  ).toMatchObject({ counterGuess: "left", roundPhase: RoundPhase.ViewScore });
+});

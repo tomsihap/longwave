@@ -98,6 +98,8 @@
     "got": "obtiene"
   },
   "votes": {
+    "average": "La respuesta será la media de las posiciones del equipo.",
+    "majority": "Gana la mayoría. En caso de empate, alguien debe cambiar de opinión.",
     "force": "Enviar sin esperar",
     "force_confirm": "Algunos jugadores aún no han validado. ¿Continuar sin ellos?"
   }

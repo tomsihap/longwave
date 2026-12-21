@@ -74,6 +74,7 @@ export function CounterGuess() {
         />
       </CenteredRow>
       <VoteStatus
+        hint={t("votes.majority") as string}
         label={sideArrow}
         onForce={() => {
           if (myVote === "left" || myVote === "right") {

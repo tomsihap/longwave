@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { GameType, TeamName } from "../../state/GameState";
 import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn } from "../common/LayoutElements";
@@ -14,6 +14,12 @@ export function MakeGuess() {
   const { gameState, localPlayer, clueGiver, spectrumCard, setGameState } =
     useContext(GameModelContext);
 
+  const myVote = gameState.votes?.[localPlayer.id];
+  // Private until submitted, so that teammates don't influence each other.
+  const [position, setPosition] = useState(
+    typeof myVote === "number" ? myVote : 10
+  );
+
   if (!clueGiver) {
     return null;
   }
@@ -25,12 +31,10 @@ export function MakeGuess() {
 
   const guessingTeamString = TeamName(clueGiver.team, t);
 
-  const hasVoted = gameState.votes?.[localPlayer.id] !== undefined;
-
   if (notMyTurn) {
     return (
       <div>
-        <Spectrum spectrumCard={spectrumCard} guessingValue={gameState.guess} />
+        <Spectrum spectrumCard={spectrumCard} />
         <CenteredColumn>
           <div>
             {t("makeguess.players_clue", { givername: clueGiver.name })}:{" "}
@@ -67,12 +71,8 @@ export function MakeGuess() {
     <div>
       <Spectrum
         spectrumCard={spectrumCard}
-        handleValue={gameState.guess}
-        onChange={(guess: number) => {
-          setGameState({
-            guess,
-          });
-        }}
+        handleValue={position}
+        onChange={setPosition}
       />
       <CenteredColumn>
         <div>
@@ -84,18 +84,21 @@ export function MakeGuess() {
             text={t("makeguess.guess_for_team", {
               teamname: TeamName(localPlayer.team, t),
             })}
-            disabled={hasVoted}
+            disabled={myVote === position}
             onClick={() =>
               setGameState({
                 votes: {
                   ...gameState.votes,
-                  [localPlayer.id]: gameState.guess,
+                  [localPlayer.id]: position,
                 },
               })
             }
           />
         </div>
-        <VoteStatus onForce={() => setGameState(SubmitGuess(gameState))} />
+        <VoteStatus
+          hint={t("votes.average") as string}
+          onForce={() => setGameState(SubmitGuess(gameState))}
+        />
       </CenteredColumn>
     </div>
   );

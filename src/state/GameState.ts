@@ -76,7 +76,7 @@ export interface GameState {
   coopBonusTurns: number;
   previousTurn: TurnSummaryModel | null;
   deckLanguage: string | null;
-  /** Agreements for the current phase: the guess value, or a side. */
+  /** Votes for the current phase: a position on the spectrum, or a side. */
   votes?: { [playerId: string]: number | "left" | "right" };
 }
 

@@ -63,7 +63,7 @@
     "waiting_guessing_team": "{{guessingteam}} cherche la cible...",
     "invite_other_players": "Invitez d'autres joueurs à rejoindre la partie.",
     "share_game_url": "Partagez ce lien : {{game_url}}",
-    "guess_for_team": "Valider la réponse pour {{teamname}}"
+    "guess_for_team": "Valider ma position"
   },
   "previousturnresult": {
     "previous_game": "Tour précédent",
@@ -98,6 +98,8 @@
     "got": "obtient"
   },
   "votes": {
+    "average": "La réponse sera la moyenne des positions de l'équipe.",
+    "majority": "La majorité l'emporte. En cas d'égalité, quelqu'un doit changer d'avis.",
     "force": "Valider sans attendre les autres",
     "force_confirm": "Des joueurs n'ont pas validé. Continuer sans eux ?"
   }

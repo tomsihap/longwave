@@ -98,6 +98,8 @@
     "got": "gets"
   },
   "votes": {
+    "average": "The guess will be the average of your team's positions.",
+    "majority": "The majority wins. If tied, someone has to change their mind.",
     "force": "Submit without waiting",
     "force_confirm": "Some players haven't agreed yet. Continue without them?"
   }

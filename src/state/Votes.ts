@@ -22,14 +22,25 @@ export function GetVoters(gameState: GameState): string[] {
   return [];
 }
 
+/** The team's guess is the average of the positions its players submitted. */
 export function SubmitGuess(gameState: GameState): Partial<GameState> {
+  const positions = GetVoters(gameState)
+    .map((id) => gameState.votes?.[id])
+    .filter((vote): vote is number => typeof vote === "number");
+  if (positions.length === 0) {
+    return {};
+  }
+  const guess = Math.round(
+    positions.reduce((sum, position) => sum + position, 0) / positions.length
+  );
+
   if (gameState.gameType === GameType.Teams) {
-    return { roundPhase: RoundPhase.CounterGuess };
+    return { guess, roundPhase: RoundPhase.CounterGuess };
   }
   if (gameState.gameType === GameType.Cooperative) {
-    return ScoreCoopRound(gameState);
+    return { guess, ...ScoreCoopRound({ ...gameState, guess }) };
   }
-  return { roundPhase: RoundPhase.ViewScore };
+  return { guess, roundPhase: RoundPhase.ViewScore };
 }
 
 export function SubmitCounterGuess(
@@ -43,18 +54,19 @@ export function SubmitCounterGuess(
   );
 }
 
-/** The next state once every voter agrees, or null while they don't. */
+/** The next state once every voter has voted (null while waiting or tied). */
 export function ResolveVotes(gameState: GameState): Partial<GameState> | null {
   const votes = gameState.votes ?? {};
   const voters = GetVoters(gameState);
-  const vote = votes[voters[0]];
-  if (vote === undefined || voters.some((id) => votes[id] !== vote)) {
+  if (voters.length === 0 || voters.some((id) => votes[id] === undefined)) {
     return null;
   }
   if (gameState.roundPhase === RoundPhase.MakeGuess) {
     return SubmitGuess(gameState);
   }
-  return vote === "left" || vote === "right"
-    ? SubmitCounterGuess(gameState, vote)
-    : null;
+  const left = voters.filter((id) => votes[id] === "left").length;
+  const right = voters.length - left;
+  return left === right
+    ? null
+    : SubmitCounterGuess(gameState, left > right ? "left" : "right");
 }
