@@ -73,11 +73,12 @@ export interface GameState {
   leftScore: number;
   rightScore: number;
   coopScore: number;
-  coopBonusTurns: number;
   previousTurn: TurnSummaryModel | null;
   deckLanguage: string | null;
   /** Votes for the current phase: a position on the spectrum, or a side. */
   votes?: { [playerId: string]: number | "left" | "right" };
+  /** Cooperative mode: how many clues each player gives. */
+  cardsPerPlayer?: number;
   /** Cooperative mode: each player's own total. */
   playerScores?: { [playerId: string]: number };
   /** Positions behind the last averaged guess, revealed with the score. */
@@ -100,7 +101,7 @@ export function InitialGameState(deckLanguage: string): GameState {
     leftScore: 0,
     rightScore: 0,
     coopScore: 0,
-    coopBonusTurns: 0,
+    cardsPerPlayer: 2,
     previousTurn: null,
     deckLanguage: deckLanguage,
     votes: {},

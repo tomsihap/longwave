@@ -5,6 +5,7 @@ import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
+import { NextClueGiver } from "../../state/NextClueGiver";
 import { RandomSpectrumTarget } from "../../state/RandomSpectrumTarget";
 import { Info } from "../common/Info";
 import { Animate } from "../common/Animate";
@@ -41,6 +42,23 @@ export function GiveClue() {
           <div className="subtitle">
             {t("giveclue.waiting_for_clue", { givername: clueGiver.name })}
           </div>
+          {gameState.gameType === GameType.Cooperative && (
+            <Button
+              variant="ghost"
+              text={t("coop.skip")}
+              onClick={() => {
+                const question = t("coop.skip_confirm", {
+                  name: clueGiver.name,
+                });
+                if (window.confirm(question)) {
+                  setGameState({
+                    clueGiver: NextClueGiver(gameState),
+                    spectrumTarget: RandomSpectrumTarget(),
+                  });
+                }
+              }}
+            />
+          )}
         </CenteredColumn>
       </div>
     );

@@ -3,6 +3,7 @@ import { GameType, Team, TeamName } from "../../state/GameState";
 import { GameModelContext } from "../../state/GameModelContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTimesCircle } from "@fortawesome/free-solid-svg-icons";
+import { Leaderboard } from "./Leaderboard";
 import { Animate } from "../common/Animate";
 import { useRef } from "react";
 import { useEffect } from "react";
@@ -25,23 +26,7 @@ export function Scoreboard() {
   }
 
   if (gameState.gameType === GameType.Cooperative) {
-    const cardsRemaining = 7 + gameState.coopBonusTurns - gameState.turnsTaken;
-    return (
-      <section className="panel">
-        <strong>
-          {t("scoreboard.coop_score")}: {gameState.coopScore}{" "}
-          {t("scoreboard.points")}
-        </strong>
-        <div>
-          {cardsRemaining === 0
-            ? t("scoreboard.last_card")
-            : t("scoreboard.card_remaining") + ": " + cardsRemaining}
-        </div>
-        <div className="players">
-          {Object.keys(gameState.players).map(toPlayerRow)}
-        </div>
-      </section>
-    );
+    return <Leaderboard />;
   }
 
   return (
@@ -105,7 +90,7 @@ function toPlayerRow(playerId: string) {
   return <PlayerRow key={playerId} playerId={playerId} />;
 }
 
-function PlayerRow(props: { playerId: string }) {
+export function PlayerRow(props: { playerId: string }) {
   const { gameState, setGameState } = useContext(GameModelContext);
   const player = gameState.players[props.playerId];
   const [hovered, setHovered] = useState(false);

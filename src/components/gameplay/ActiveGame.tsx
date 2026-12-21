@@ -10,9 +10,16 @@ import { CounterGuess } from "./CounterGuess";
 import { useContext } from "react";
 import { GameModelContext } from "../../state/GameModelContext";
 import { PreviousTurnResult } from "./PreviousTurnResult";
+import { useTranslation } from "react-i18next";
+import { Button } from "../common/Button";
+import { CenteredColumn } from "../common/LayoutElements";
+import { NewRound } from "../../state/NewRound";
+import { NextClueGiver } from "../../state/NextClueGiver";
 
 export function ActiveGame() {
-  const { gameState, localPlayer } = useContext(GameModelContext);
+  const { t } = useTranslation();
+  const cardsTranslation = useTranslation("spectrum-cards");
+  const { gameState, localPlayer, clueGiver, setGameState } = useContext(GameModelContext);
 
   if (gameState.roundPhase === RoundPhase.SetupGame) {
     return <SetupGame />;
@@ -32,6 +39,25 @@ export function ActiveGame() {
       {gameState.roundPhase === RoundPhase.MakeGuess && <MakeGuess />}
       {gameState.roundPhase === RoundPhase.CounterGuess && <CounterGuess />}
       {gameState.roundPhase === RoundPhase.ViewScore && <ViewScore />}
+      {!clueGiver && gameState.roundPhase > RoundPhase.GiveClue && (
+        // The clue giver was removed mid-round: start over with someone else.
+        <CenteredColumn>
+          <Button
+            text={t("viewscore.draw_next_card")}
+            onClick={() =>
+              setGameState(
+                NewRound(
+                  gameState.gameType === GameType.Cooperative
+                    ? NextClueGiver(gameState)
+                    : localPlayer.id,
+                  gameState,
+                  cardsTranslation.t
+                )
+              )
+            }
+          />
+        </CenteredColumn>
+      )}
       <Scoreboard />
       {gameState.previousTurn && (
         <PreviousTurnResult {...gameState.previousTurn} />

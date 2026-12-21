@@ -1,4 +1,5 @@
 import { GameState, GameType, InitialGameState, RoundPhase } from "./GameState";
+import { CardsRemaining, RankPlayers, TotalTurns } from "./CoopGame";
 import { NextClueGiver } from "./NextClueGiver";
 import { ResolveVotes } from "./Votes";
 
@@ -29,7 +30,7 @@ test("scores a cooperative round on the average", () => {
   const next = ResolveVotes(
     game({ gameType: GameType.Cooperative, spectrumTarget: 10, votes })
   );
-  expect(next).toMatchObject({ guess: 10, coopScore: 3, coopBonusTurns: 1 });
+  expect(next).toMatchObject({ guess: 10, coopScore: 4 });
 });
 
 test("shows the average in free play", () => {
@@ -66,4 +67,22 @@ test("adds individual scores in cooperative mode", () => {
 test("rotates the clue giver through every player", () => {
   expect(NextClueGiver(game({ clueGiver: "A" }))).toBe("B");
   expect(NextClueGiver(game({ clueGiver: "E" }))).toBe("A");
+});
+
+test("plays the chosen number of cards per player", () => {
+  const coop = game({ cardsPerPlayer: 3, turnsTaken: 0 });
+  expect(TotalTurns(coop)).toBe(15);
+  expect(CardsRemaining(coop)).toBe(14);
+  expect(CardsRemaining({ ...coop, turnsTaken: 14 })).toBe(0);
+});
+
+test("ranks players, ties included", () => {
+  const ranking = RankPlayers(game({ playerScores: { B: 7, C: 9, D: 7 } }));
+  expect(ranking.map(({ id, rank }) => id + rank)).toEqual([
+    "C1",
+    "B2",
+    "D2",
+    "A4",
+    "E4",
+  ]);
 });

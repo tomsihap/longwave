@@ -21,7 +21,7 @@ const FIELD_TYPES = {
   leftScore: "number",
   rightScore: "number",
   coopScore: "number",
-  coopBonusTurns: "number",
+  cardsPerPlayer: "number",
   previousTurn: "object",
   deckLanguage: "string",
   playerScores: "object",

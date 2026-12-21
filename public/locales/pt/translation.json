@@ -85,7 +85,6 @@
     "winning_team": "{{winnerteam}} ganhou!",
     "1_point_correct_guess": "1 ponto pelo contra palpite.",
     "0_point_wrong_guess": "0 ponto pelo contra palpite.",
-    "bonus_turn": "Seu time ganhou um <strong>turno bônus!</strong>",
     "reset_game": "Resetar partida",
     "game_finished": "Partida encerrada",
     "final_score_team": "A pontuação final cooperativa do seu time",
@@ -101,5 +100,14 @@
     "majority": "A maioria vence. Em caso de empate, alguém precisa mudar de ideia.",
     "force": "Enviar sem esperar",
     "force_confirm": "Alguns jogadores ainda não confirmaram. Continuar sem eles?"
+  },
+  "coop": {
+    "cards_per_player": "Cooperativo: cartas por jogador",
+    "total_turns": "{{players}} jogadores → {{turns}} turnos",
+    "next_giver": "Próxima dica: {{name}}",
+    "skip": "Passar para o próximo jogador",
+    "skip_confirm": "Pular a vez de {{name}}?",
+    "ranking": "Classificação",
+    "final_ranking": "Classificação final"
   }
 }

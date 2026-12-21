@@ -1,4 +1,4 @@
-  {
+{
   "commonfooter": {
     "buy_game": "Acquista il gioco da tavolo",
     "developed_by": "è stato ideato da Wolfgang Warsch, Alex Hague e Justin Vickers.",
@@ -89,7 +89,6 @@
     "winning_team": "{{winnerteam}} vince!",
     "1_point_correct_guess": "1 punto per aver indovinato con la loro contro ipotesi.",
     "0_point_wrong_guess": "0 punti per la loro contro ipotesi.",
-    "bonus_turn": "Il tuo ha guadagnato un <strong>turno bonus!</strong>",
     "reset_game": "Riavvia partita",
     "game_finished": "Partita terminata",
     "final_score_team": "Il punteggio cooperativo finale della tua squadra",
@@ -105,5 +104,14 @@
     "majority": "Vince la maggioranza. In caso di parità, qualcuno deve cambiare idea.",
     "force": "Invia senza aspettare",
     "force_confirm": "Alcuni giocatori non hanno ancora confermato. Continuare senza di loro?"
+  },
+  "coop": {
+    "cards_per_player": "Cooperativa: carte per giocatore",
+    "total_turns": "{{players}} giocatori → {{turns}} turni",
+    "next_giver": "Prossimo indizio: {{name}}",
+    "skip": "Passa al giocatore successivo",
+    "skip_confirm": "Saltare il turno di {{name}}?",
+    "ranking": "Classifica",
+    "final_ranking": "Classifica finale"
   }
 }

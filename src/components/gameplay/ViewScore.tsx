@@ -13,9 +13,11 @@ import {
 } from "../../state/GameState";
 import { GameModelContext } from "../../state/GameModelContext";
 import { NewRound } from "../../state/NewRound";
+import { NextClueGiver } from "../../state/NextClueGiver";
+import { CardsRemaining, RankPlayers } from "../../state/CoopGame";
 import { Info } from "../common/Info";
 
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 export function ViewScore() {
   const { t } = useTranslation();
@@ -25,12 +27,7 @@ export function ViewScore() {
     return null;
   }
 
-  let score = GetScore(gameState.spectrumTarget, gameState.guess);
-  let bonusCoopTurn = false;
-  if (gameState.gameType === GameType.Cooperative && score === 4) {
-    score = 3;
-    bonusCoopTurn = true;
-  }
+  const score = GetScore(gameState.spectrumTarget, gameState.guess);
 
   const wasCounterGuessCorrect =
     (gameState.counterGuess === "left" &&
@@ -61,14 +58,6 @@ export function ViewScore() {
               : t("viewscore.0_point_wrong_guess")}
           </div>
         )}
-        {bonusCoopTurn && (
-          <Trans
-            i18nKey={t("viewscore.bonus_turn") as string}
-            components={{
-              strong: <strong />,
-            }}
-          />
-        )}
         <NextTurnOrEndGame />
       </CenteredColumn>
     </div>
@@ -93,6 +82,7 @@ function NextTurnOrEndGame() {
           ...InitialGameState(i18n.language),
           deckSeed: gameState.deckSeed,
           deckIndex: gameState.deckIndex,
+          cardsPerPlayer: gameState.cardsPerPlayer,
         });
       }}
     />
@@ -125,18 +115,36 @@ function NextTurnOrEndGame() {
 
   if (
     gameState.gameType === GameType.Cooperative &&
-    gameState.turnsTaken >= 7 + gameState.coopBonusTurns
+    CardsRemaining(gameState) === 0
   ) {
     return (
       <>
         <div className="winner">{t("viewscore.game_finished")}</div>
-        <div>
-          {t("viewscore.final_score_team")}:{" "}
-          <strong>
-            {gameState.coopScore} {t("viewscore.points")}
-          </strong>
+        <div className="subtitle">
+          🏆{" "}
+          {RankPlayers(gameState)
+            .filter(({ rank }) => rank === 1)
+            .map(({ name }) => name)
+            .join(" & ")}
         </div>
         {resetButton}
+      </>
+    );
+  }
+
+  if (gameState.gameType === GameType.Cooperative) {
+    const nextGiver = NextClueGiver(gameState);
+    return (
+      <>
+        <div className="note">
+          {t("coop.next_giver", { name: gameState.players[nextGiver].name })}
+        </div>
+        <Button
+          text={t("viewscore.draw_next_card")}
+          onClick={() =>
+            setGameState(NewRound(nextGiver, gameState, cardsTranslation.t))
+          }
+        />
       </>
     );
   }

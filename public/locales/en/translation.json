@@ -89,7 +89,6 @@
     "winning_team": "{{winnerteam}} wins!",
     "1_point_correct_guess": "1 point for their correct counter guess.",
     "0_point_wrong_guess": "0 points for their counter guess.",
-    "bonus_turn": "Your team earned a <strong>bonus turn!</strong>",
     "reset_game": "Reset game",
     "game_finished": "Game complete",
     "final_score_team": "Your team's final cooperative score",
@@ -105,5 +104,14 @@
     "majority": "The majority wins. If tied, someone has to change their mind.",
     "force": "Submit without waiting",
     "force_confirm": "Some players haven't agreed yet. Continue without them?"
+  },
+  "coop": {
+    "cards_per_player": "Cooperative: cards per player",
+    "total_turns": "{{players}} players → {{turns}} turns",
+    "next_giver": "Next clue: {{name}}",
+    "skip": "Skip to the next player",
+    "skip_confirm": "Skip {{name}}'s turn?",
+    "ranking": "Ranking",
+    "final_ranking": "Final ranking"
   }
 }

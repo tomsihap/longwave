@@ -89,7 +89,6 @@
     "winning_team": "¡Gana el {{winnerteam}}!",
     "1_point_correct_guess": "1 punto por su buen criterio.",
     "0_point_wrong_guess": "0 puntos por su mal criterio.",
-    "bonus_turn": "¡Tu equipo gana un <strong>turno extra</strong>!",
     "reset_game": "Resetear partida",
     "game_finished": "Partida completada",
     "final_score_team": "Puntuación cooperativa final de tu equipo:",
@@ -105,5 +104,14 @@
     "majority": "Gana la mayoría. En caso de empate, alguien debe cambiar de opinión.",
     "force": "Enviar sin esperar",
     "force_confirm": "Algunos jugadores aún no han validado. ¿Continuar sin ellos?"
+  },
+  "coop": {
+    "cards_per_player": "Cooperativo: cartas por jugador",
+    "total_turns": "{{players}} jugadores → {{turns}} turnos",
+    "next_giver": "Próxima pista: {{name}}",
+    "skip": "Pasar al siguiente jugador",
+    "skip_confirm": "¿Saltar el turno de {{name}}?",
+    "ranking": "Clasificación",
+    "final_ranking": "Clasificación final"
   }
 }
