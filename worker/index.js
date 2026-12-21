@@ -1,4 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
+import { GetVoters, ResolveVotes } from "../src/state/Votes";
+import { RoundPhase } from "../src/state/GameState";
 
 const ROOM_TTL_MS = 7 * 24 * 3600 * 1000;
 const MAX_MESSAGE_LENGTH = 16 * 1024;
@@ -119,11 +121,12 @@ export class Room extends DurableObject {
     }
   }
 
-  applyPatch({ phase, turn, set, players, removed }) {
+  applyPatch({ phase, turn, set, players, removed, votes }) {
     const fields = pickFields(set);
+    const newVotes = Object.entries(votes ?? {});
     const isStale =
       phase !== this.state.roundPhase || turn !== this.state.turnsTaken;
-    if (Object.keys(fields).length > 0 && isStale) {
+    if ((Object.keys(fields).length > 0 || newVotes.length > 0) && isStale) {
       return null;
     }
     const nextPlayers = { ...this.state.players };
@@ -136,7 +139,27 @@ export class Room extends DurableObject {
         nextPlayers[id] = { ...nextPlayers[id], team: player.team };
       }
     }
-    return { ...this.state, ...fields, players: nextPlayers };
+    // Moving the guess or changing phase cancels agreements.
+    const clearsVotes = "guess" in fields || "roundPhase" in fields;
+    const next = {
+      ...this.state,
+      ...fields,
+      players: nextPlayers,
+      votes: clearsVotes ? {} : { ...this.state.votes },
+    };
+    const voters = GetVoters(next);
+    for (const [id, vote] of newVotes) {
+      const isValid =
+        next.roundPhase === RoundPhase.MakeGuess
+          ? vote === next.guess
+          : vote === "left" || vote === "right";
+      if (!isValid || !voters.includes(id)) {
+        return null;
+      }
+      next.votes[id] = vote;
+    }
+    const resolved = ResolveVotes(next);
+    return resolved ? { ...next, ...resolved, votes: {} } : next;
   }
 
   async save(state) {

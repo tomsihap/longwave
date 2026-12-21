@@ -10,6 +10,7 @@ type Patch = {
   set: Partial<GameState>;
   players: GameState["players"];
   removed: string[];
+  votes: NonNullable<GameState["votes"]>;
 };
 
 const PING_INTERVAL = 15000;
@@ -29,8 +30,9 @@ function buildPatch(
     set: {},
     players: {},
     removed: [],
+    votes: {},
   };
-  const { players, ...fields } = newState;
+  const { players, votes, ...fields } = newState;
   const differs = (a: unknown, b: unknown) =>
     JSON.stringify(a) !== JSON.stringify(b);
 
@@ -47,13 +49,23 @@ function buildPatch(
       }
     });
   }
+  const baseVotes = base.votes ?? {};
+  Object.entries(votes ?? {}).forEach(([id, vote]) => {
+    if (vote !== baseVotes[id]) {
+      patch.votes[id] = vote;
+    }
+  });
   return patch;
 }
 
 function applyPatch(state: GameState, patch: Patch): GameState {
   const players = { ...state.players, ...patch.players };
   patch.removed.forEach((id) => delete players[id]);
-  return { ...state, ...patch.set, players };
+  // As on the server: moving the guess or changing phase cancels agreements.
+  const clearsVotes =
+    patch.set.guess !== undefined || patch.set.roundPhase !== undefined;
+  const votes = { ...(clearsVotes ? {} : state.votes), ...patch.votes };
+  return { ...state, ...patch.set, players, votes };
 }
 
 export function useNetworkBackedGameState(

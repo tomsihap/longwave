@@ -92,5 +92,9 @@
     "draw_next_card": "Comprar a próxima Carta de Frequência",
     "score": "Pontuação",
     "got": "obtém"
+  },
+  "votes": {
+    "force": "Enviar sem esperar",
+    "force_confirm": "Alguns jogadores ainda não confirmaram. Continuar sem eles?"
   }
 }

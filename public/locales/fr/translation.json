@@ -96,5 +96,9 @@
     "draw_next_card": "Piocher la carte suivante",
     "score": "Score",
     "got": "obtient"
+  },
+  "votes": {
+    "force": "Valider sans attendre les autres",
+    "force_confirm": "Des joueurs n'ont pas validé. Continuer sans eux ?"
   }
 }

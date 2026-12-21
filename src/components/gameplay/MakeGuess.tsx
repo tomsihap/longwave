@@ -1,10 +1,11 @@
 import React, { useContext } from "react";
-import { GameType, RoundPhase, TeamName } from "../../state/GameState";
+import { GameType, TeamName } from "../../state/GameState";
 import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
-import { ScoreCoopRound } from "../../state/ScoreRound";
+import { SubmitGuess } from "../../state/Votes";
+import { VoteStatus } from "./VoteStatus";
 
 import { useTranslation } from "react-i18next";
 
@@ -24,6 +25,8 @@ export function MakeGuess() {
 
   const guessingTeamString = TeamName(clueGiver.team, t);
 
+  const hasVoted = gameState.votes?.[localPlayer.id] !== undefined;
+
   if (notMyTurn) {
     return (
       <div>
@@ -38,6 +41,7 @@ export function MakeGuess() {
               guessingteam: guessingTeamString,
             })}
           </div>
+          <VoteStatus />
           {Object.keys(gameState.players).length < 2 && (
             <div
               style={{
@@ -80,21 +84,18 @@ export function MakeGuess() {
             text={t("makeguess.guess_for_team", {
               teamname: TeamName(localPlayer.team, t),
             })}
-            onClick={() => {
-              if (gameState.gameType === GameType.Teams) {
-                setGameState({
-                  roundPhase: RoundPhase.CounterGuess,
-                });
-              } else if (gameState.gameType === GameType.Cooperative) {
-                setGameState(ScoreCoopRound(gameState));
-              } else {
-                setGameState({
-                  roundPhase: RoundPhase.ViewScore,
-                });
-              }
-            }}
+            disabled={hasVoted}
+            onClick={() =>
+              setGameState({
+                votes: {
+                  ...gameState.votes,
+                  [localPlayer.id]: gameState.guess,
+                },
+              })
+            }
           />
         </div>
+        <VoteStatus onForce={() => setGameState(SubmitGuess(gameState))} />
       </CenteredColumn>
     </div>
   );

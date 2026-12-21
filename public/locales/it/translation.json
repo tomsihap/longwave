@@ -96,5 +96,9 @@
     "draw_next_card": "Estrai la carta Spectrum successiva",
     "score": "Punteggio",
     "got": "riceve"
+  },
+  "votes": {
+    "force": "Invia senza aspettare",
+    "force_confirm": "Alcuni giocatori non hanno ancora confermato. Continuare senza di loro?"
   }
 }

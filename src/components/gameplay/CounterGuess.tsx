@@ -4,7 +4,8 @@ import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn, CenteredRow } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
-import { ScoreTeamRound } from "../../state/ScoreRound";
+import { SubmitCounterGuess } from "../../state/Votes";
+import { VoteStatus } from "./VoteStatus";
 
 import { useTranslation } from "react-i18next";
 
@@ -26,6 +27,11 @@ export function CounterGuess() {
   const notMyTurn = clueGiver.team === localPlayer.team;
   const counterGuessTeamString = TeamName(TeamReverse(clueGiver.team), t);
 
+  const myVote = gameState.votes?.[localPlayer.id];
+  const vote = (side: "left" | "right") =>
+    setGameState({ votes: { ...gameState.votes, [localPlayer.id]: side } });
+  const sideArrow = (side: string | number) => (side === "left" ? " ←" : " →");
+
   if (notMyTurn) {
     return (
       <div>
@@ -40,6 +46,7 @@ export function CounterGuess() {
               guessteam: counterGuessTeamString,
             })}
           </div>
+          <VoteStatus label={sideArrow} />
         </CenteredColumn>
       </div>
     );
@@ -57,17 +64,23 @@ export function CounterGuess() {
       <CenteredRow>
         <Button
           text={t("counterguess.more_left")}
-          onClick={() =>
-            setGameState(ScoreTeamRound(gameState, clueGiver.team, "left"))
-          }
+          onClick={() => vote("left")}
+          disabled={myVote === "left"}
         />
         <Button
           text={t("counterguess.more_right")}
-          onClick={() =>
-            setGameState(ScoreTeamRound(gameState, clueGiver.team, "right"))
-          }
+          onClick={() => vote("right")}
+          disabled={myVote === "right"}
         />
       </CenteredRow>
+      <VoteStatus
+        label={sideArrow}
+        onForce={() => {
+          if (myVote === "left" || myVote === "right") {
+            setGameState(SubmitCounterGuess(gameState, myVote));
+          }
+        }}
+      />
     </div>
   );
 }

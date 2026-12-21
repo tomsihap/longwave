@@ -96,5 +96,9 @@
     "draw_next_card": "Roba la siguiente carta de espectro",
     "score": "Puntuación",
     "got": "obtiene"
+  },
+  "votes": {
+    "force": "Enviar sin esperar",
+    "force_confirm": "Algunos jugadores aún no han validado. ¿Continuar sin ellos?"
   }
 }

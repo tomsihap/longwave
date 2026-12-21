@@ -96,5 +96,9 @@
     "draw_next_card": "Draw next Spectrum Card",
     "score": "Score",
     "got": "gets"
+  },
+  "votes": {
+    "force": "Submit without waiting",
+    "force_confirm": "Some players haven't agreed yet. Continue without them?"
   }
 }

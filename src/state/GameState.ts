@@ -76,6 +76,8 @@ export interface GameState {
   coopBonusTurns: number;
   previousTurn: TurnSummaryModel | null;
   deckLanguage: string | null;
+  /** Agreements for the current phase: the guess value, or a side. */
+  votes?: { [playerId: string]: number | "left" | "right" };
 }
 
 export function InitialGameState(deckLanguage: string): GameState {
@@ -97,5 +99,6 @@ export function InitialGameState(deckLanguage: string): GameState {
     coopBonusTurns: 0,
     previousTurn: null,
     deckLanguage: deckLanguage,
+    votes: {},
   };
 }

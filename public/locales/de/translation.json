@@ -96,5 +96,9 @@
         "draw_next_card": "Ziehe nächste Spektrum Karte",
         "score": "Punktestand",
         "got": "erhielt"
-    }
+    },
+  "votes": {
+    "force": "Ohne Warten abschicken",
+    "force_confirm": "Einige Spieler haben noch nicht zugestimmt. Ohne sie fortfahren?"
+  }
 }
