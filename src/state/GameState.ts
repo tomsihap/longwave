@@ -78,6 +78,10 @@ export interface GameState {
   deckLanguage: string | null;
   /** Votes for the current phase: a position on the spectrum, or a side. */
   votes?: { [playerId: string]: number | "left" | "right" };
+  /** Cooperative mode: each player's own total. */
+  playerScores?: { [playerId: string]: number };
+  /** Positions behind the last averaged guess, revealed with the score. */
+  lastPositions?: { [playerId: string]: number };
 }
 
 export function InitialGameState(deckLanguage: string): GameState {
@@ -100,5 +104,7 @@ export function InitialGameState(deckLanguage: string): GameState {
     previousTurn: null,
     deckLanguage: deckLanguage,
     votes: {},
+    playerScores: {},
+    lastPositions: {},
   };
 }

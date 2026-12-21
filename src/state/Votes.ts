@@ -1,4 +1,5 @@
 import { GameState, GameType, RoundPhase, TeamReverse } from "./GameState";
+import { GetScore } from "./GetScore";
 import { ScoreCoopRound, ScoreTeamRound } from "./ScoreRound";
 
 /** Players whose agreement is needed to leave the current phase. */
@@ -24,9 +25,14 @@ export function GetVoters(gameState: GameState): string[] {
 
 /** The team's guess is the average of the positions its players submitted. */
 export function SubmitGuess(gameState: GameState): Partial<GameState> {
-  const positions = GetVoters(gameState)
-    .map((id) => gameState.votes?.[id])
-    .filter((vote): vote is number => typeof vote === "number");
+  const lastPositions: { [playerId: string]: number } = {};
+  GetVoters(gameState).forEach((id) => {
+    const vote = gameState.votes?.[id];
+    if (typeof vote === "number") {
+      lastPositions[id] = vote;
+    }
+  });
+  const positions = Object.values(lastPositions);
   if (positions.length === 0) {
     return {};
   }
@@ -35,12 +41,33 @@ export function SubmitGuess(gameState: GameState): Partial<GameState> {
   );
 
   if (gameState.gameType === GameType.Teams) {
-    return { guess, roundPhase: RoundPhase.CounterGuess };
+    return { guess, lastPositions, roundPhase: RoundPhase.CounterGuess };
   }
   if (gameState.gameType === GameType.Cooperative) {
-    return { guess, ...ScoreCoopRound({ ...gameState, guess }) };
+    return {
+      guess,
+      lastPositions,
+      playerScores: AddPlayerScores(gameState, lastPositions, guess),
+      ...ScoreCoopRound({ ...gameState, guess }),
+    };
   }
-  return { guess, roundPhase: RoundPhase.ViewScore };
+  return { guess, lastPositions, roundPhase: RoundPhase.ViewScore };
+}
+
+/** Guessers score their own position; the clue giver scores the average. */
+function AddPlayerScores(
+  gameState: GameState,
+  positions: { [playerId: string]: number },
+  guess: number
+) {
+  const scores = { ...gameState.playerScores };
+  Object.entries({ ...positions, [gameState.clueGiver]: guess }).forEach(
+    ([id, position]) => {
+      scores[id] =
+        (scores[id] ?? 0) + GetScore(gameState.spectrumTarget, position);
+    }
+  );
+  return scores;
 }
 
 export function SubmitCounterGuess(
