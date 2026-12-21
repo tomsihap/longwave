@@ -1,4 +1,5 @@
 import { GameState, GameType, InitialGameState, RoundPhase } from "./GameState";
+import { NextClueGiver } from "./NextClueGiver";
 import { ResolveVotes } from "./Votes";
 
 const game = (changes: Partial<GameState>): GameState => ({
@@ -17,7 +18,7 @@ const game = (changes: Partial<GameState>): GameState => ({
 
 test("waits for every teammate, then averages their positions", () => {
   expect(ResolveVotes(game({ votes: { B: 4 } }))).toBeNull();
-  expect(ResolveVotes(game({ votes: { B: 4, C: 14 } }))).toEqual({
+  expect(ResolveVotes(game({ votes: { B: 4, C: 14 } }))).toMatchObject({
     guess: 9,
     roundPhase: RoundPhase.CounterGuess,
   });
@@ -33,7 +34,7 @@ test("scores a cooperative round on the average", () => {
 
 test("shows the average in free play", () => {
   const votes = { B: 0, C: 0, D: 20, E: 20 };
-  expect(ResolveVotes(game({ gameType: GameType.Freeplay, votes }))).toEqual({
+  expect(ResolveVotes(game({ gameType: GameType.Freeplay, votes }))).toMatchObject({
     guess: 10,
     roundPhase: RoundPhase.ViewScore,
   });
@@ -47,4 +48,22 @@ test("needs a majority to pick a side", () => {
   expect(
     ResolveVotes(game({ ...counter, votes: { D: "left", E: "left" } }))
   ).toMatchObject({ counterGuess: "left", roundPhase: RoundPhase.ViewScore });
+});
+
+test("adds individual scores in cooperative mode", () => {
+  const next = ResolveVotes(
+    game({
+      gameType: GameType.Cooperative,
+      spectrumTarget: 10,
+      votes: { B: 10, C: 9, D: 12, E: 2 },
+      playerScores: { B: 5 },
+    })
+  );
+  // Average 8.25 -> 8, two steps away: 2 points for the clue giver.
+  expect(next?.playerScores).toEqual({ A: 2, B: 9, C: 3, D: 2, E: 0 });
+});
+
+test("rotates the clue giver through every player", () => {
+  expect(NextClueGiver(game({ clueGiver: "A" }))).toBe("B");
+  expect(NextClueGiver(game({ clueGiver: "E" }))).toBe("A");
 });

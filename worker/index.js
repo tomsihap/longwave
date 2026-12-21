@@ -24,6 +24,8 @@ const FIELD_TYPES = {
   coopBonusTurns: "number",
   previousTurn: "object",
   deckLanguage: "string",
+  playerScores: "object",
+  lastPositions: "object",
 };
 
 function pickFields(source) {
