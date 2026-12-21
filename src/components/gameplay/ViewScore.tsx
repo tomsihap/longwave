@@ -14,7 +14,8 @@ import {
 import { GameModelContext } from "../../state/GameModelContext";
 import { NewRound } from "../../state/NewRound";
 import { NextClueGiver } from "../../state/NextClueGiver";
-import { CardsRemaining, RankPlayers } from "../../state/CoopGame";
+import { AutoNextTurn } from "./AutoNextTurn";
+import { RankPlayers } from "../../state/CoopGame";
 import { Info } from "../common/Info";
 
 import { useTranslation } from "react-i18next";
@@ -25,6 +26,17 @@ export function ViewScore() {
 
   if (!clueGiver) {
     return null;
+  }
+
+  if (gameState.skipped) {
+    return (
+      <CenteredColumn>
+        <div className="subtitle">
+          {t("coop.turn_skipped", { name: clueGiver.name })}
+        </div>
+        <NextTurnOrEndGame />
+      </CenteredColumn>
+    );
   }
 
   const score = GetScore(gameState.spectrumTarget, gameState.guess);
@@ -115,7 +127,7 @@ function NextTurnOrEndGame() {
 
   if (
     gameState.gameType === GameType.Cooperative &&
-    CardsRemaining(gameState) === 0
+    gameState.finished
   ) {
     return (
       <>
@@ -134,14 +146,16 @@ function NextTurnOrEndGame() {
 
   if (gameState.gameType === GameType.Cooperative) {
     const nextGiver = NextClueGiver(gameState);
+    if (nextGiver === null) {
+      return resetButton;
+    }
     return (
       <>
         <div className="note">
           {t("coop.next_giver", { name: gameState.players[nextGiver].name })}
         </div>
-        <Button
-          text={t("viewscore.draw_next_card")}
-          onClick={() =>
+        <AutoNextTurn
+          onNext={() =>
             setGameState(NewRound(nextGiver, gameState, cardsTranslation.t))
           }
         />

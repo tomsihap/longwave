@@ -35,7 +35,15 @@ export function MakeGuess() {
   if (notMyTurn) {
     return (
       <div>
-        <Spectrum spectrumCard={spectrumCard} />
+        <Spectrum
+          spectrumCard={spectrumCard}
+          targetValue={
+            // Only the clue giver keeps seeing the target.
+            localPlayer.id === clueGiver.id
+              ? gameState.spectrumTarget
+              : undefined
+          }
+        />
         <CenteredColumn>
           <Clue
           label={t("makeguess.players_clue", { givername: clueGiver.name })}

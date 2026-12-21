@@ -105,9 +105,14 @@
     "cards_per_player": "Cooperativo: cartas por jogador",
     "total_turns": "{{players}} jogadores → {{turns}} turnos",
     "next_giver": "Próxima dica: {{name}}",
-    "skip": "Passar para o próximo jogador",
-    "skip_confirm": "Pular a vez de {{name}}?",
+    "skip": "Jogador inativo? Pular a vez",
+    "skip_confirm": "Pular a vez de {{name}}? Contará como jogada, com 0 pontos para todos.",
     "ranking": "Classificação",
-    "final_ranking": "Classificação final"
+    "final_ranking": "Classificação final",
+    "badge": "Mestre",
+    "your_turn": "Sua vez!",
+    "your_turn_hint": "Dê uma dica sobre o alvo.",
+    "next_turn": "Próximo turno",
+    "turn_skipped": "Vez de {{name}} pulada: 0 pontos para todos"
   }
 }

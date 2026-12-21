@@ -109,9 +109,14 @@
     "cards_per_player": "Cooperative: cards per player",
     "total_turns": "{{players}} players → {{turns}} turns",
     "next_giver": "Next clue: {{name}}",
-    "skip": "Skip to the next player",
-    "skip_confirm": "Skip {{name}}'s turn?",
+    "skip": "Inactive player? Skip their turn",
+    "skip_confirm": "Skip {{name}}'s turn? It will count as played, with 0 points for everyone.",
     "ranking": "Ranking",
-    "final_ranking": "Final ranking"
+    "final_ranking": "Final ranking",
+    "badge": "Host",
+    "your_turn": "Your turn!",
+    "your_turn_hint": "You are the host: give a clue to the target.",
+    "next_turn": "Next turn",
+    "turn_skipped": "{{name}}'s turn skipped: 0 points for everyone"
   }
 }

@@ -21,10 +21,13 @@ export function NewRound(
     roundPhase: RoundPhase.GiveClue,
     deckIndex: gameState.deckIndex + 1,
     turnsTaken: gameState.turnsTaken + 1,
+    skipped: false,
     spectrumTarget: RandomSpectrumTarget(),
   };
 
-  if (gameModel.clueGiver !== null) {
+  if (gameState.skipped) {
+    newState.previousTurn = null;
+  } else if (gameModel.clueGiver !== null) {
     newState.previousTurn = {
       spectrumCard: gameModel.spectrumCard,
       spectrumTarget: gameState.spectrumTarget,

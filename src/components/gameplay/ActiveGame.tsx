@@ -47,9 +47,9 @@ export function ActiveGame() {
             onClick={() =>
               setGameState(
                 NewRound(
-                  gameState.gameType === GameType.Cooperative
-                    ? NextClueGiver(gameState)
-                    : localPlayer.id,
+                  (gameState.gameType === GameType.Cooperative &&
+                    NextClueGiver(gameState)) ||
+                    localPlayer.id,
                   gameState,
                   cardsTranslation.t
                 )

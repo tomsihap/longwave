@@ -109,9 +109,14 @@
     "cards_per_player": "Kooperativ: Karten pro Spieler",
     "total_turns": "{{players}} Spieler → {{turns}} Runden",
     "next_giver": "Nächster Hinweis: {{name}}",
-    "skip": "Zum nächsten Spieler",
-    "skip_confirm": "{{name}} überspringen?",
+    "skip": "Spieler inaktiv? Zug überspringen",
+    "skip_confirm": "Zug von {{name}} überspringen? Er zählt als gespielt, mit 0 Punkten für alle.",
     "ranking": "Rangliste",
-    "final_ranking": "Endstand"
+    "final_ranking": "Endstand",
+    "badge": "Spielleiter",
+    "your_turn": "Du bist dran!",
+    "your_turn_hint": "Gib einen Hinweis auf das Ziel.",
+    "next_turn": "Nächste Runde",
+    "turn_skipped": "Zug von {{name}} übersprungen: 0 Punkte für alle"
   }
 }

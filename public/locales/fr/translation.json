@@ -109,9 +109,14 @@
     "cards_per_player": "Coopératif : cartes par joueur",
     "total_turns": "{{players}} joueurs → {{turns}} tours",
     "next_giver": "Prochain indice : {{name}}",
-    "skip": "Passer au joueur suivant",
-    "skip_confirm": "Passer le tour de {{name}} ?",
+    "skip": "Joueur inactif ? Passer son tour",
+    "skip_confirm": "Passer le tour de {{name}} ? Il comptera comme joué, avec 0 point pour tout le monde.",
     "ranking": "Classement",
-    "final_ranking": "Classement final"
+    "final_ranking": "Classement final",
+    "badge": "MJ",
+    "your_turn": "À vous de jouer !",
+    "your_turn_hint": "Vous êtes MJ : faites deviner la cible avec un indice.",
+    "next_turn": "Tour suivant",
+    "turn_skipped": "Tour de {{name}} passé : 0 point pour tout le monde"
   }
 }

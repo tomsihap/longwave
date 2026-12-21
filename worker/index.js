@@ -25,6 +25,9 @@ const FIELD_TYPES = {
   previousTurn: "object",
   deckLanguage: "string",
   playerScores: "object",
+  cluesGiven: "object",
+  skipped: "boolean",
+  finished: "boolean",
   lastPositions: "object",
 };
 

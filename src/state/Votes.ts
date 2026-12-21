@@ -1,4 +1,5 @@
 import { GameState, GameType, RoundPhase, TeamReverse } from "./GameState";
+import { EndTurn } from "./CoopGame";
 import { GetScore } from "./GetScore";
 import { ScoreCoopRound, ScoreTeamRound } from "./ScoreRound";
 
@@ -49,6 +50,7 @@ export function SubmitGuess(gameState: GameState): Partial<GameState> {
       lastPositions,
       playerScores: AddPlayerScores(gameState, lastPositions, guess),
       ...ScoreCoopRound({ ...gameState, guess }),
+      ...EndTurn(gameState),
     };
   }
   return { guess, lastPositions, roundPhase: RoundPhase.ViewScore };

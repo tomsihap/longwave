@@ -5,8 +5,10 @@ import { Spectrum } from "../common/Spectrum";
 import { CenteredColumn } from "../common/LayoutElements";
 import { Button } from "../common/Button";
 import { GameModelContext } from "../../state/GameModelContext";
+import { SkipTurn } from "../../state/CoopGame";
 import { NextClueGiver } from "../../state/NextClueGiver";
 import { RandomSpectrumTarget } from "../../state/RandomSpectrumTarget";
+import { YourTurnBanner } from "./YourTurnBanner";
 import { Info } from "../common/Info";
 import { Animate } from "../common/Animate";
 import { useTranslation } from "react-i18next";
@@ -27,7 +29,10 @@ export function GiveClue() {
 
   if (!clueGiver) {
     setGameState({
-      clueGiver: localPlayer.id,
+      clueGiver:
+        (gameState.gameType === GameType.Cooperative &&
+          NextClueGiver(gameState)) ||
+        localPlayer.id,
     });
     return null;
   }
@@ -44,17 +49,14 @@ export function GiveClue() {
           </div>
           {gameState.gameType === GameType.Cooperative && (
             <Button
-              variant="ghost"
+              variant="link"
               text={t("coop.skip")}
               onClick={() => {
                 const question = t("coop.skip_confirm", {
                   name: clueGiver.name,
                 });
                 if (window.confirm(question)) {
-                  setGameState({
-                    clueGiver: NextClueGiver(gameState),
-                    spectrumTarget: RandomSpectrumTarget(),
-                  });
+                  setGameState(SkipTurn(gameState));
                 }
               }}
             />
@@ -84,6 +86,7 @@ export function GiveClue() {
 
   return (
     <div>
+      <YourTurnBanner />
       {gameState.gameType !== GameType.Cooperative && (
         <CenteredColumn style={{ alignItems: "flex-end" }}>
           <Button

@@ -91,7 +91,10 @@ function toPlayerRow(playerId: string) {
 }
 
 export function PlayerRow(props: { playerId: string }) {
+  const { t } = useTranslation();
   const { gameState, setGameState } = useContext(GameModelContext);
+  const isClueGiver =
+    props.playerId === gameState.clueGiver && !gameState.finished;
   const player = gameState.players[props.playerId];
   const [hovered, setHovered] = useState(false);
 
@@ -102,6 +105,7 @@ export function PlayerRow(props: { playerId: string }) {
       onMouseLeave={() => setHovered(false)}
     >
       {player.name}
+      {isClueGiver && <span className="badge">🎙️ {t("coop.badge")}</span>}
       {hovered && (
         <button
           type="button"

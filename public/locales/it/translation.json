@@ -109,9 +109,14 @@
     "cards_per_player": "Cooperativa: carte per giocatore",
     "total_turns": "{{players}} giocatori → {{turns}} turni",
     "next_giver": "Prossimo indizio: {{name}}",
-    "skip": "Passa al giocatore successivo",
-    "skip_confirm": "Saltare il turno di {{name}}?",
+    "skip": "Giocatore inattivo? Salta il turno",
+    "skip_confirm": "Saltare il turno di {{name}}? Conterà come giocato, con 0 punti per tutti.",
     "ranking": "Classifica",
-    "final_ranking": "Classifica finale"
+    "final_ranking": "Classifica finale",
+    "badge": "Guida",
+    "your_turn": "Tocca a te!",
+    "your_turn_hint": "Dai un indizio sul bersaglio.",
+    "next_turn": "Prossimo turno",
+    "turn_skipped": "Turno di {{name}} saltato: 0 punti per tutti"
   }
 }

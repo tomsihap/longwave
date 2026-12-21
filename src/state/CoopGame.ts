@@ -1,4 +1,4 @@
-import { GameState } from "./GameState";
+import { GameState, RoundPhase } from "./GameState";
 import { GetScore } from "./GetScore";
 
 export const MAX_CARDS_PER_PLAYER = 9;
@@ -8,13 +8,44 @@ export function CardsPerPlayer(gameState: GameState) {
   return Math.min(MAX_CARDS_PER_PLAYER, Math.max(1, cards));
 }
 
-/** Follows the player list, so that latecomers get their turns too. */
 export function TotalTurns(gameState: GameState) {
   return CardsPerPlayer(gameState) * Object.keys(gameState.players).length;
 }
 
+/** Clues this player still has to give, the one in progress included. */
+export function RemainingClues(gameState: GameState, playerId: string) {
+  const given = gameState.cluesGiven?.[playerId] ?? 0;
+  return Math.max(0, CardsPerPlayer(gameState) - given);
+}
+
+/** Turns left after the current one. */
 export function CardsRemaining(gameState: GameState) {
-  return Math.max(0, TotalTurns(gameState) - gameState.turnsTaken - 1);
+  const total = Object.keys(gameState.players).reduce(
+    (sum, id) => sum + RemainingClues(gameState, id),
+    0
+  );
+  const inProgress =
+    gameState.roundPhase !== RoundPhase.ViewScore &&
+    gameState.players[gameState.clueGiver] !== undefined;
+  return Math.max(0, inProgress ? total - 1 : total);
+}
+
+/** Counts the clue giver's turn, and ends the game after the last one. */
+export function EndTurn(gameState: GameState): Partial<GameState> {
+  const { cluesGiven = {}, clueGiver } = gameState;
+  const ended: Partial<GameState> = {
+    roundPhase: RoundPhase.ViewScore,
+    cluesGiven: { ...cluesGiven, [clueGiver]: (cluesGiven[clueGiver] ?? 0) + 1 },
+  };
+  return {
+    ...ended,
+    finished: CardsRemaining({ ...gameState, ...ended }) === 0,
+  };
+}
+
+/** The clue giver is away: the turn counts and nobody scores. */
+export function SkipTurn(gameState: GameState): Partial<GameState> {
+  return { ...EndTurn(gameState), skipped: true, lastPositions: {} };
 }
 
 export type Ranking = {
@@ -42,6 +73,9 @@ export function RankPlayers(gameState: GameState): Ranking {
 
 /** What a player earned this round, or null if they did not take part. */
 export function RoundPoints(gameState: GameState, playerId: string) {
+  if (gameState.skipped) {
+    return 0;
+  }
   const position =
     playerId === gameState.clueGiver
       ? gameState.guess

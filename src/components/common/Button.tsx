@@ -2,7 +2,7 @@ export function Button(props: {
   text: string;
   onClick: () => void;
   disabled?: boolean;
-  variant?: "left" | "right" | "ghost";
+  variant?: "left" | "right" | "ghost" | "link";
 }) {
   return (
     <input

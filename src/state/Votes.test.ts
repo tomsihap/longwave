@@ -1,5 +1,5 @@
 import { GameState, GameType, InitialGameState, RoundPhase } from "./GameState";
-import { CardsRemaining, RankPlayers, TotalTurns } from "./CoopGame";
+import { CardsRemaining, RankPlayers, SkipTurn, TotalTurns } from "./CoopGame";
 import { NextClueGiver } from "./NextClueGiver";
 import { ResolveVotes } from "./Votes";
 
@@ -69,11 +69,37 @@ test("rotates the clue giver through every player", () => {
   expect(NextClueGiver(game({ clueGiver: "E" }))).toBe("A");
 });
 
-test("plays the chosen number of cards per player", () => {
-  const coop = game({ cardsPerPlayer: 3, turnsTaken: 0 });
+test("gives every player the same number of turns, latecomers included", () => {
+  let state = game({ gameType: GameType.Cooperative, turnsTaken: 0 });
+  const turns: string[] = [];
+  while (!state.finished) {
+    turns.push(state.clueGiver);
+    if (turns.length === 7) {
+      state.players = { ...state.players, Z: { name: "Z", team: 0 } };
+    }
+    state = { ...state, ...SkipTurn(state) };
+    const next = NextClueGiver(state);
+    expect(next === null).toBe(state.finished);
+    state = { ...state, clueGiver: next ?? "", roundPhase: 2 };
+  }
+  expect(turns.join("")).toBe("ABCDEABZCDEZ");
+});
+
+test("counts a skipped turn without scoring it", () => {
+  const next = SkipTurn(
+    game({ playerScores: { A: 3 }, cluesGiven: { A: 1 }, coopScore: 5 })
+  );
+  expect(next).toMatchObject({ skipped: true, cluesGiven: { A: 2 } });
+  expect(next.playerScores).toBeUndefined();
+  expect(next.coopScore).toBeUndefined();
+});
+
+test("counts the cards left after the current turn", () => {
+  const coop = game({ cardsPerPlayer: 3 });
   expect(TotalTurns(coop)).toBe(15);
   expect(CardsRemaining(coop)).toBe(14);
-  expect(CardsRemaining({ ...coop, turnsTaken: 14 })).toBe(0);
+  const cluesGiven = { A: 2, B: 3, C: 3, D: 3, E: 3 };
+  expect(CardsRemaining({ ...coop, cluesGiven })).toBe(0);
 });
 
 test("ranks players, ties included", () => {

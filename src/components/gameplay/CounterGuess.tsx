@@ -36,7 +36,16 @@ export function CounterGuess() {
   if (notMyTurn) {
     return (
       <div>
-        <Spectrum spectrumCard={spectrumCard} guessingValue={gameState.guess} />
+        <Spectrum
+          spectrumCard={spectrumCard}
+          guessingValue={gameState.guess}
+          targetValue={
+            // Only the clue giver keeps seeing the target.
+            localPlayer.id === clueGiver.id
+              ? gameState.spectrumTarget
+              : undefined
+          }
+        />
         <CenteredColumn>
           <Clue
           label={t("counterguess.players_clue", { givername: clueGiver.name })}

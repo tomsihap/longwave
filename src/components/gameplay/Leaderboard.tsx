@@ -12,7 +12,7 @@ export function Leaderboard() {
   const { gameState } = useContext(GameModelContext);
   const cardsRemaining = CardsRemaining(gameState);
   const roundOver = gameState.roundPhase === RoundPhase.ViewScore;
-  const gameOver = roundOver && cardsRemaining === 0;
+  const gameOver = roundOver && gameState.finished;
 
   return (
     <section className="panel">
@@ -30,7 +30,12 @@ export function Leaderboard() {
         {RankPlayers(gameState).map(({ id, rank, score }) => {
           const gain = roundOver ? RoundPoints(gameState, id) : null;
           return (
-            <li key={id}>
+            <li
+              key={id}
+              className={
+                id === gameState.clueGiver && !gameOver ? "ranking-active" : ""
+              }
+            >
               <span className="ranking-rank">
                 {(gameOver && MEDALS[rank - 1]) || rank}
               </span>

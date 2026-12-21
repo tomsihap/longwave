@@ -79,6 +79,12 @@ export interface GameState {
   votes?: { [playerId: string]: number | "left" | "right" };
   /** Cooperative mode: how many clues each player gives. */
   cardsPerPlayer?: number;
+  /** Cooperative mode: turns already spent as clue giver. */
+  cluesGiven?: { [playerId: string]: number };
+  /** Cooperative mode: the last turn was skipped, its clue giver being away. */
+  skipped?: boolean;
+  /** Cooperative mode: everyone has had their turns. */
+  finished?: boolean;
   /** Cooperative mode: each player's own total. */
   playerScores?: { [playerId: string]: number };
   /** Positions behind the last averaged guess, revealed with the score. */
@@ -102,6 +108,9 @@ export function InitialGameState(deckLanguage: string): GameState {
     rightScore: 0,
     coopScore: 0,
     cardsPerPlayer: 2,
+    cluesGiven: {},
+    skipped: false,
+    finished: false,
     previousTurn: null,
     deckLanguage: deckLanguage,
     votes: {},
